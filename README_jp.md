@@ -1,10 +1,14 @@
-[🇺🇸 English](README.md) | [🇰🇷 한국어 (Korean)](README_kr.md)
+<!-- 原本: README_kr.md（韓国語版が原本、英語・日本語は翻訳） · 同期: 2026-10-26 -->
 
-# 日本語母語話者のための音素レベル韓国語発音コーチング 🧑‍🏫
+# PhonemeJP2KR — 日本語母語話者のための音素レベル韓国語発音コーチング 🧑‍🏫
+
+[English](README.md) · [한국어](README_kr.md) · [日本語](README_jp.md)
 
 [![CI](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml/badge.svg)](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml)
 
 [![デモ動画](https://img.youtube.com/vi/4SwwmzEcpZQ/0.jpg)](https://youtu.be/4SwwmzEcpZQ)
+
+<sub>デモ動画は 2026年7月時点の画面です。その後、単語ごとの 3 チャネル表示と IPA チャネルが加わりました。最新の画面は下の[使い方](#使い方)のスクリーンショット（2026年9月）です。</sub>
 
 > 日本人韓国語学習者向けのCAPT（コンピュータ支援発音訓練）Webアプリケーションです。**デュアルASRによる知覚/産出プローブ**（Whisper × Wav2Vec2）、**決定論的な韓国語G2P音韻規則エンジン**、**LLM解釈レイヤー**（Gemini）を組み合わせ、字母（音素）レベルで発音エラーを検出・定量化・説明します。母語干渉（L1 Interference）はカタカナへの逆マッピングによって可視化されます。
 
@@ -116,30 +120,23 @@ Kiwipiepyが未インストールの環境では文脈自由パイプライン�
 
 ## 学術的背景
 
-ルールベースのL1エラー分類器は、日本人韓国語学習者を対象とした対照音韻論研究に基づいています。`src/scoring.py`の各エラータグは、実証的に文書化された現象に対応します:
+`src/scoring.py` のエラータグは、日本人韓国語学習者を対象とした対照音韻論の研究で実証的に報告された現象に一つずつ対応しています。
 
-- **母音挿入と開音節化 (`vowel_epenthesis`, `coda_deletion`)**: 日本人学習者は韓国語の終声を日本語のモーラ単位である促音（/Q/）と撥音（/N/）に対応させ、CVCをCV.CVに修復します。縦断研究の自然発話データでも、開音節化と終声脱落が持続的なエラークラスとして確認されています。
-  - 🔗 [중국어와 일본어 모어 화자의 한국어 음절 종성 산출 차이 연구（장향실, 우리어문연구, 2016）](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10761462)
-  - 🔗 [음절 연쇄에서 나타나는 일본인 학습자의 한국어 종성 발음 유형（하호빈・이화진, 언어사실과 관점, 2019）](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09235049)
-  - 🔗 [일본인 학습자의 한국어 발음 오류에 대한 종적 연구（이화진, 2021）](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002730504)
-- **モーラ拍リズムの転移**: 音響指標（%V, VarcoV, VarcoS）の分析により、上級の日本人学習者でも韓国語をモーラ拍リズムで産出し、鼻音終声を持つ閉音節で偏差が最大になることが示されています — 字母アライメントがフラグを立てるまさにその環境です。
-  - 🔗 [Native language interference in producing the Korean rhythmic structure: Focusing on Japanese（말소리와 음성과학 10(4)）](https://www.eksss.org/archive/view_article?pid=pss-10-4-45)
-- **鼻音化の過剰同化 (`nasal_coda_confusion`)**: 鼻音化が要求される環境で、日本人学習者は後続子音の調音位置を冗長にコピーします（redundant place assimilation）。
-  - 🔗 [한국어 비음화의 오류 유형과 원인 분석（이화진, 언어사실과 관점, 2018）](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE08838909)
-- **母音体系のマージ (`vowel_ʌ_o_confusion`, `vowel_ɯ_u_confusion`)**: 日本語の母音体系に/ʌ/と/ɯ/が存在しないために生じる体系的なマージです。
-  - 🔗 [모음 체계와 자질에 의한 일본인 학습자의 한국어 모음 발음 분석（KCI）](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002158469)
-- **テキスト類似度＝了解度プロキシ**: 原文とASR転写の形態素レベル類似度でL2韓国語発話を採点すると、既製の発音評価APIよりもネイティブの聴取結果に近づくという研究があります — ASR出力に対する字母レベル類似度採点という本プロジェクトの選択を独立に裏付けます。
-  - 🔗 [형태소 분석기반 외국인 발화 한국어 발음평가 개선 방법（DBpia）](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11438586)
+| タグ・現象 | 根拠 |
+|---|---|
+| `vowel_epenthesis`, `coda_deletion`（終声を促音・撥音に対応させ CV.CV に修復） | 장향실 2016、하호빈・이화진 2019、이화진 2021（縦断研究） |
+| モーラ拍リズムの転移（鼻音終声の閉音節で偏差最大） | 말소리와 음성과학 10(4) |
+| `nasal_coda_confusion`（鼻音化での調音位置の過剰な複写） | 이화진 2018 |
+| `vowel_ʌ_o_confusion`, `vowel_ɯ_u_confusion`（/ʌ/・/ɯ/ がないことによる合流） | 母音体系・素性の分析（KCI） |
+| `diphthong_ɰi_monophthongization`, `laryngeal_confusion`、/ɯ/ 挿入 | Yeo ほか 2023（同じ AI-Hub L2 コーパス） |
+| 頻出エラー 11 範疇とそのカバー範囲 | 이유나 2022 → [`docs/L1_TAXONOMY.md`](docs/L1_TAXONOMY.md) |
+| ASR 書き起こしとのテキスト類似度で採点するという選択 | 形態素解析ベースの発音評価改善研究（DBpia） |
 
-- **カリキュラムと分類体系のカバレッジ**: 이유나(2022)は対照研究を総合して日本人学習者の頻出エラー11カテゴリを導出し、それを軸にASRベースのモバイルアプリを設計しましたが、実装と効果検証は課題として残しました。本プロジェクトはそのうち検出可能なカテゴリを実装し、残りを監査します。同じAI-Hub L2コーパスでのコーパス研究（Yeo et al., 2023: 日本語L1固有の/ɯ/挿入、L1共通の二重母音の単母音化・平音への置換）が`vowel_epenthesis`、`diphthong_ɰi_monophthongization`、`laryngeal_confusion`を裏付けます。
-  - 🔗 [일본인 학습자를 위한 한국어 발음 학습용 모바일 애플리케이션 설계 연구（이유나, 경기대학교 석사학위논문, 2022）](https://www.dbpia.co.kr/journal/detail?nodeId=T16143963)
-  - 🔗 [Comparison of L2 Korean pronunciation error patterns from five L1 backgrounds by using automatic phonetic transcription（Yeo et al., ICPhS 2023）](https://arxiv.org/abs/2306.10821)
-
-詳細な参考文献と要約については、[`docs/REFERENCES.md`](docs/REFERENCES.md)を、パイプラインの設計判断とその根拠については [`docs/DECISIONS.md`](docs/DECISIONS.md) をご覧ください。
+文献一覧と要旨は [`docs/REFERENCES.md`](docs/REFERENCES.md)、パイプラインの設計判断とその根拠は [`docs/DECISIONS.md`](docs/DECISIONS.md) にあります。
 
 ## 実証的検証 (Empirical Validation)
 
-再現可能な6つの実験を実施しました（[`experiments/`](experiments/)、詳細レポート: [docs/EVALUATION.md](docs/EVALUATION.md)）:
+再現可能な6つの実験（1・2・3・4・6・6b）を実施しました。5番（募集した評定者との相関）は設計のみで、まだ実施していません — 表の下を参照（[`experiments/`](experiments/)、詳細レポート: [docs/EVALUATION.md](docs/EVALUATION.md)）:
 
 | # | 問い | 結果 |
 |---|---|---|
@@ -217,13 +214,12 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-## プロダクションエンジニアリングと実運用設計 (Production & Operations)
+## 運用上の設計
 
-実際のサービス運用環境における低遅延（Low-latency）、フォールトトレランス（障害耐性）、予測可能なコスト管理のための実務設計:
-
-- **障害隔離とGraceful Degradation**: 測定レイヤー（決定論的G2P、CTCアライメント、音素採点）はLLMから完全に分離されています。外部Gemini APIのレート制限やネットワーク断絶が発生した場合でも、コアな定量分析と音素単位のエラー可視化は100%正常に稼働します。
-- **推論レイテンシとメモリ管理**: 重量級ASRモデル（Whisper & Wav2Vec2）は`@st.cache_resource`によってメモリ上にシングルトンキャッシュされ、不要なコールドスタートを排除しています。音声前処理は最適化された`ffmpeg`パイプラインと一時ファイル即時削除（Unlink）を組み合わせ、ディスクI/Oボトルネックとメモリリークを防止しています。
-- **トークンコストの最適化**: コストの高いマルチモーダル音声ストリーミングAPIを直接叩くのではなく、ローカル音響モデルで抽出した最小限の構造化証拠（`error_tags`、表面形IPA、スコア）のみをGemini Flash（`temperature=0.2`）に渡すことで、リクエストあたりのプロンプトサイズを~350トークン以内に抑制しています。
+- **LLM がなくても測定はそのまま:** 測定（決定論的 G2P、CTC アライメント、音素採点）は LLM から分離されています。Gemini のキーがない場合や呼び出しに失敗した場合でも、スコアと音素分析は表示され、コーチング文と日本語→韓国語の翻訳だけが欠けます。
+- **モデルの読み込みは一度だけ:** Whisper・Wav2Vec2・音素認識器は `@st.cache_resource` でプロセスごとに一度だけ読み込みます。
+- **録音の一時ファイルはすぐ削除:** `ffmpeg` で 16kHz モノラルに変換した後、入力と変換の一時ファイルを削除します。学習記録用の録音は直近 50 件だけ残します。
+- **LLM に音声は送らない:** Gemini Flash（`temperature=0.2`）には、エラータグ・IPA・スコアといった構造化された証拠だけを渡します。
 
 ## 制限事項とロードマップ
 

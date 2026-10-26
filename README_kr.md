@@ -1,10 +1,14 @@
-[🇺🇸 English](README.md) | [🇯🇵 日本語 (Japanese)](README_jp.md)
+<!-- 원본: README_kr.md (한국어판이 원본, 영·일은 번역) · 동기화: 2026-10-26 -->
 
-# 일본어 모어 화자를 위한 음소 수준 한국어 발음 코칭 🧑‍🏫
+# PhonemeJP2KR — 일본어 모어 화자를 위한 음소 수준 한국어 발음 코칭 🧑‍🏫
+
+[English](README.md) · [한국어](README_kr.md) · [日本語](README_jp.md)
 
 [![CI](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml/badge.svg)](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml)
 
 [![데모 영상](https://img.youtube.com/vi/4SwwmzEcpZQ/0.jpg)](https://youtu.be/4SwwmzEcpZQ)
+
+<sub>데모 영상은 2026년 7월 화면입니다. 이후 단어별 세 채널 보기와 IPA 채널이 추가됐고, 최신 화면은 아래 [사용법](#사용법)의 스크린샷(2026년 9월)입니다.</sub>
 
 > 일본인 한국어 학습자를 위한 CAPT(컴퓨터 보조 발음 훈련) 웹 애플리케이션입니다. **듀얼 ASR 지각/산출 프로브**(Whisper × Wav2Vec2), **결정적(rule-based) 한국어 G2P 음운 규칙 엔진**, **LLM 해석 레이어**(Gemini)를 결합하여 자모(음소) 수준에서 발음 오류를 탐지·정량화·설명하고, 가타카나 역매핑으로 모어 간섭(L1 Interference)을 시각화합니다.
 
@@ -116,30 +120,23 @@ Kiwipiepy가 설치되지 않은 환경에서는 문맥 자유 파이프라인�
 
 ## 학술적 배경
 
-규칙 기반 L1 오류 분류기는 일본인 한국어 학습자 대상 대조음운론 연구에 기초합니다. `src/scoring.py`의 각 오류 태그는 실증적으로 문서화된 현상에 대응합니다:
+`src/scoring.py` 의 오류 태그는 일본인 한국어 학습자 대상 대조음운론 연구에서 실증적으로 보고된 현상에 하나씩 대응합니다.
 
-- **모음 첨가와 개음절화 (`vowel_epenthesis`, `coda_deletion`)**: 일본인 학습자는 한국어 종성을 일본어의 모라 단위인 촉음(/Q/)과 발음(撥音, /N/)에 대응시켜 CVC를 CV.CV로 수리하며, 종단 연구의 자연 발화 데이터에서도 개음절화와 종성 탈락이 지속적 오류 부류로 확인됩니다.
-  - 🔗 [중국어와 일본어 모어 화자의 한국어 음절 종성 산출 차이 연구 (장향실, 우리어문연구, 2016)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10761462)
-  - 🔗 [음절 연쇄에서 나타나는 일본인 학습자의 한국어 종성 발음 유형 (하호빈·이화진, 언어사실과 관점, 2019)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09235049)
-  - 🔗 [일본인 학습자의 한국어 발음 오류에 대한 종적 연구 (이화진, 2021)](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002730504)
-- **모라 박자 리듬 전이**: 음향 지표(%V, VarcoV, VarcoS) 분석에서 고급 일본인 학습자도 한국어를 모라 박자 리듬으로 산출하며, 비음 종성을 가진 폐음절에서 편차가 가장 큽니다 — 자모 정렬이 표시하는 바로 그 환경입니다.
-  - 🔗 [Native language interference in producing the Korean rhythmic structure: Focusing on Japanese (말소리와 음성과학 10(4))](https://www.eksss.org/archive/view_article?pid=pss-10-4-45)
-- **비음화 과잉 동화 (`nasal_coda_confusion`)**: 비음화가 요구되는 환경에서 일본인 학습자는 후행 자음의 조음 위치를 불필요하게 복사(redundant place assimilation)합니다.
-  - 🔗 [한국어 비음화의 오류 유형과 원인 분석 (이화진, 언어사실과 관점, 2018)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE08838909)
-- **모음 체계 병합 (`vowel_ʌ_o_confusion`, `vowel_ɯ_u_confusion`)**: 일본어 모음 체계에 /ʌ/와 /ɯ/가 없어 발생하는 체계적 병합입니다.
-  - 🔗 [모음 체계와 자질에 의한 일본인 학습자의 한국어 모음 발음 분석 (KCI)](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002158469)
-- **텍스트 유사도 = 명료도 프록시**: 원문과 ASR 전사 간 형태소 수준 유사도로 L2 한국어 발화를 채점하면 상용 발음평가 API보다 원어민 청취 결과에 더 근접한다는 연구가 있습니다 — ASR 출력에 대한 자모 수준 유사도 채점이라는 본 프로젝트의 선택을 독립적으로 뒷받침합니다.
-  - 🔗 [형태소 분석기반 외국인 발화 한국어 발음평가 개선 방법 (DBpia)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11438586)
+| 태그·현상 | 근거 |
+|---|---|
+| `vowel_epenthesis`, `coda_deletion` (종성을 촉음·발음에 대응시켜 CV.CV 로 수리) | 장향실 2016, 하호빈·이화진 2019, 이화진 2021(종단 연구) |
+| 모라 박자 리듬 전이 (비음 종성 폐음절에서 편차 최대) | 말소리와 음성과학 10(4) |
+| `nasal_coda_confusion` (비음화에서 조음 위치 과잉 복사) | 이화진 2018 |
+| `vowel_ʌ_o_confusion`, `vowel_ɯ_u_confusion` (/ʌ/·/ɯ/ 부재로 인한 병합) | 모음 체계·자질 분석 (KCI) |
+| `diphthong_ɰi_monophthongization`, `laryngeal_confusion`, /ɯ/ 삽입 | Yeo 외 2023 (같은 AI-Hub L2 코퍼스) |
+| 빈발 오류 11범주와 그 커버리지 | 이유나 2022 → [`docs/L1_TAXONOMY.md`](docs/L1_TAXONOMY.md) |
+| ASR 전사와의 텍스트 유사도로 채점하는 선택 | 형태소 분석 기반 발음평가 개선 연구 (DBpia) |
 
-- **커리큘럼과 분류 체계 커버리지**: 이유나(2022)는 대조 연구를 종합해 일본인 학습자 빈발 오류 11개 범주를 도출하고 이를 중심으로 ASR 기반 모바일 앱을 설계했으나, 구현과 효과 검증은 과제로 남겼습니다. 본 프로젝트는 그중 탐지 가능한 범주를 구현하고 나머지를 감사합니다. 같은 AI-Hub L2 코퍼스에 대한 코퍼스 연구(Yeo 외, 2023: 일본어 L1 고유의 /ɯ/ 삽입, L1 공통의 이중모음 단모음화·평음 대치)가 `vowel_epenthesis`, `diphthong_ɰi_monophthongization`, `laryngeal_confusion`을 뒷받침합니다.
-  - 🔗 [일본인 학습자를 위한 한국어 발음 학습용 모바일 애플리케이션 설계 연구 (이유나, 경기대학교 석사학위논문, 2022)](https://www.dbpia.co.kr/journal/detail?nodeId=T16143963)
-  - 🔗 [Comparison of L2 Korean pronunciation error patterns from five L1 backgrounds by using automatic phonetic transcription (Yeo 외, ICPhS 2023)](https://arxiv.org/abs/2306.10821)
-
-전체 참고 문헌 및 초록은 [`docs/REFERENCES.md`](docs/REFERENCES.md)에서 확인할 수 있습니다. 파이프라인 설계 결정과 각 결정의 근거는 [`docs/DECISIONS.md`](docs/DECISIONS.md)에 기록되어 있습니다.
+문헌 목록과 초록은 [`docs/REFERENCES.md`](docs/REFERENCES.md), 파이프라인 설계 결정과 근거는 [`docs/DECISIONS.md`](docs/DECISIONS.md) 에 있습니다.
 
 ## 실증 검증 (Empirical Validation)
 
-재현 가능한 실험 6종을 수행했습니다 ([`experiments/`](experiments/), 상세 보고서: [docs/EVALUATION.md](docs/EVALUATION.md)):
+재현 가능한 실험 6종(1·2·3·4·6·6b)을 실행했습니다. 5번(모집 평정자와의 상관)은 설계만 마쳤고 아직 실행하지 않았습니다 — 표 아래 참고 ([`experiments/`](experiments/), 상세 보고서: [docs/EVALUATION.md](docs/EVALUATION.md)):
 
 | # | 질문 | 결과 |
 |---|---|---|
@@ -217,13 +214,12 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-## 프로덕션 엔지니어링 및 운영 고려사항 (Production & Operations)
+## 운영 설계
 
-현실적인 서빙 환경에서의 저지연(Low-latency), 장애 허용성(Fault Tolerance), 예측 가능한 비용 관리를 위한 실무 설계:
-
-- **장애 격리 및 Graceful Degradation**: 측정 레이어(결정론적 G2P, CTC 정렬, 음소 채점)는 LLM과 완전히 분리되어 있습니다. 외부 Gemini API 호출이 지연되거나 Rate Limit, 네트워크 단절이 발생하더라도 핵심 정량 분석과 음소 단위 오류 시각화는 100% 정상 작동합니다.
-- **추론 지연시간(Latency) 및 메모리 관리**: 무거운 ASR 모델(Whisper & Wav2Vec2)은 `@st.cache_resource`를 통해 메모리 상에 싱글톤으로 캐싱되어 불필요한 콜드 스타트를 원천 차단합니다. 오디오 전처리는 최적화된 `ffmpeg` 파이프라인과 임시 파일 즉시 언링크(Unlink)를 결합하여 디스크 I/O 병목 및 메모리 누수를 방지합니다.
-- **토큰 비용 최적화**: 고비용의 멀티모달 오디오 스트리밍 대신 로컬 음향 모델로 1차 정형화된 최소 진단 증거(`error_tags`, 표면형 IPA, 정렬 점수)만 Gemini Flash(`temperature=0.2`)로 전달하여 요청당 프롬프트 크기를 ~350 토큰 이내로 극대화하여 비용을 통제합니다.
+- **LLM 이 없어도 측정은 그대로:** 측정(결정적 G2P, CTC 정렬, 음소 채점)은 LLM 과 분리되어 있습니다. Gemini 키가 없거나 호출이 실패해도 점수와 음소 분석은 나오고, 코칭 문장과 일본어→한국어 번역만 빠집니다.
+- **모델 적재는 한 번:** Whisper·Wav2Vec2·음소 인식기는 `@st.cache_resource` 로 프로세스당 한 번만 읽습니다.
+- **녹음 임시 파일은 바로 지움:** `ffmpeg` 로 16kHz 모노로 바꾼 뒤 입력·변환 임시 파일을 지웁니다. 학습 기록용 녹음은 최근 50건만 남깁니다.
+- **LLM 에는 오디오를 보내지 않음:** Gemini Flash(`temperature=0.2`)에는 오류 태그·IPA·점수 같은 구조화된 증거만 보냅니다.
 
 ## 한계와 로드맵
 

@@ -1,10 +1,14 @@
-[🇰🇷 한국어 (Korean)](README_kr.md) | [🇯🇵 日本語 (Japanese)](README_jp.md)
+<!-- Source: README_kr.md (Korean is the source; English and Japanese are translations) · synced 2026-10-26 -->
 
-# Phoneme-level Korean Pronunciation Coaching for Japanese Native Speakers 🧑‍🏫
+# PhonemeJP2KR — phoneme-level Korean pronunciation coaching for Japanese native speakers 🧑‍🏫
+
+[English](README.md) · [한국어](README_kr.md) · [日本語](README_jp.md)
 
 [![CI](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml/badge.svg)](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml)
 
 [![Demo Video](https://img.youtube.com/vi/4SwwmzEcpZQ/0.jpg)](https://youtu.be/4SwwmzEcpZQ)
+
+<sub>The demo video shows the app as of July 2026. The word-by-word three-channel view and the IPA channel were added later; the screenshots under [Usage](#usage) (September 2026) show the current screens.</sub>
 
 > A CAPT (Computer-Assisted Pronunciation Training) web application for Japanese learners of Korean. It combines a **dual-ASR perception/production probe** (Whisper × Wav2Vec2), a **deterministic Korean G2P phonological rule engine**, and an **LLM interpretation layer** (Gemini) to detect, quantify, and explain pronunciation errors at the phoneme (jamo) level — with L1 interference made visible through katakana back-mapping.
 
@@ -21,7 +25,7 @@
 8. [Installation](#installation)
 9. [Usage](#usage)
 10. [Testing](#testing)
-11. [Production & Operational Engineering](#production--operational-engineering)
+11. [Operations](#operations)
 12. [Limitations & Roadmap](#limitations--roadmap)
 
 ---
@@ -134,30 +138,23 @@ These structured tags — not raw strings — are what the LLM receives, so its 
 
 ## Academic Background
 
-The rule-based L1 classifier is grounded in contrastive-phonology studies of Japanese learners of Korean; each error tag in `src/scoring.py` corresponds to an empirically documented phenomenon:
+Each error tag in `src/scoring.py` corresponds to a phenomenon documented in contrastive-phonology studies of Japanese learners of Korean.
 
-- **Vowel epenthesis & open resyllabification (`vowel_epenthesis`, `coda_deletion`)**: Japanese learners map Korean codas onto the moraic templates /Q/ (促音) and /N/ (撥音), repairing CVC into CV.CV; longitudinal spontaneous-speech data confirms open syllabification and final-consonant deletion as persistent error classes.
-  - 🔗 [중국어와 일본어 모어 화자의 한국어 음절 종성 산출 차이 연구 (장향실, 우리어문연구, 2016)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10761462)
-  - 🔗 [음절 연쇄에서 나타나는 일본인 학습자의 한국어 종성 발음 유형 (하호빈·이화진, 언어사실과 관점, 2019)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09235049)
-  - 🔗 [일본인 학습자의 한국어 발음 오류에 대한 종적 연구 (이화진, 2021)](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002730504)
-- **Mora-timed rhythm transfer**: acoustic metrics (%V, VarcoV, VarcoS) show that even advanced Japanese learners produce Korean with mora-timed rhythm, deviating most in closed syllables with nasal codas — precisely the environments the jamo alignment flags.
-  - 🔗 [Native language interference in producing the Korean rhythmic structure: Focusing on Japanese (Phonetics and Speech Sciences 10(4))](https://www.eksss.org/archive/view_article?pid=pss-10-4-45)
-- **Nasal over-assimilation (`nasal_coda_confusion`)**: when nasalization is required, Japanese learners redundantly copy the place of articulation from the following consonant (redundant place assimilation).
-  - 🔗 [한국어 비음화의 오류 유형과 원인 분석 (이화진, 언어사실과 관점, 2018)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE08838909)
-- **Vowel-inventory mergers (`vowel_ʌ_o_confusion`, `vowel_ɯ_u_confusion`)**: the absence of /ʌ/ and /ɯ/ in the Japanese vowel system causes systematic mergers.
-  - 🔗 [모음 체계와 자질에 의한 일본인 학습자의 한국어 모음 발음 분석 (KCI)](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002158469)
-- **Text-level similarity as an intelligibility proxy**: recent work shows that scoring L2 Korean speech by morpheme-level similarity between the reference and the ASR transcript tracks native listeners' comprehension better than off-the-shelf pronunciation-scoring APIs — independent support for this project's choice to score jamo-level similarity over ASR output rather than trust a single black-box score.
-  - 🔗 [형태소 분석기반 외국인 발화 한국어 발음평가 개선 방법 (DBpia)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11438586)
+| Tag / phenomenon | Grounded in |
+|---|---|
+| `vowel_epenthesis`, `coda_deletion` (codas mapped onto /Q/ and /N/, CVC repaired into CV.CV) | Jang 2016, Ha & Lee 2019, Lee 2021 (longitudinal) |
+| Mora-timed rhythm transfer (largest deviation in closed syllables with nasal codas) | Phonetics and Speech Sciences 10(4) |
+| `nasal_coda_confusion` (redundant place assimilation under nasalization) | Lee 2018 |
+| `vowel_ʌ_o_confusion`, `vowel_ɯ_u_confusion` (no /ʌ/ or /ɯ/ in Japanese) | vowel system and feature analysis (KCI) |
+| `diphthong_ɰi_monophthongization`, `laryngeal_confusion`, /ɯ/ insertion | Yeo et al. 2023 (same AI-Hub L2 corpus) |
+| The eleven frequent-error categories and their coverage | Lee 2022 → [`docs/L1_TAXONOMY.md`](docs/L1_TAXONOMY.md) |
+| Scoring by text similarity to the ASR transcript | morpheme-based pronunciation assessment study (DBpia) |
 
-- **Curriculum & taxonomy coverage**: Lee (2022) derives eleven frequent error categories for Japanese learners from the contrastive literature and designs an ASR-based mobile app around them, but leaves implementation and evaluation open. This project implements the detectable subset and audits the rest; corpus evidence on the same AI-Hub L2 data (Yeo et al., 2023: /ɯ/ insertion specific to Japanese L1; diphthong monophthongization and plain-for-aspirated/tense substitution common across L1s) grounds `vowel_epenthesis`, `diphthong_ɰi_monophthongization`, and `laryngeal_confusion`.
-  - 🔗 [일본인 학습자를 위한 한국어 발음 학습용 모바일 애플리케이션 설계 연구 (이유나, 경기대학교 석사학위논문, 2022)](https://www.dbpia.co.kr/journal/detail?nodeId=T16143963)
-  - 🔗 [Comparison of L2 Korean pronunciation error patterns from five L1 backgrounds by using automatic phonetic transcription (Yeo et al., ICPhS 2023)](https://arxiv.org/abs/2306.10821)
-
-For the full bibliography with abstracts, see [`docs/REFERENCES.md`](docs/REFERENCES.md); the design choices behind the pipeline, with the evidence for each, are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+The bibliography with abstracts is in [`docs/REFERENCES.md`](docs/REFERENCES.md); the design choices behind the pipeline, with the evidence for each, are in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Empirical Validation
 
-Six reproducible experiments ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
+Six reproducible experiments have been run (1, 2, 3, 4, 6, 6b). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
 
 | # | Question | Result |
 |---|---|---|
@@ -233,13 +230,12 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-## Production & Operational Engineering
+## Operations
 
-Designed with practical engineering constraints for low latency, fault tolerance, and predictable operating costs:
-
-- **Graceful Degradation & Fault Tolerance**: The measurement layer (deterministic G2P, CTC alignment, scoring) is strictly decoupled from the LLM. If the external Gemini API encounters rate limits or network outages, the core quantitative analysis and phoneme error diff remain 100% functional.
-- **Inference Latency & Memory Management**: ASR models (Whisper & Wav2Vec2) are cached as in-memory singletons (`@st.cache_resource`) to eliminate redundant cold-starts. Audio preprocessing utilizes an optimized `ffmpeg` pipeline with immediate ephemeral file unlinking, preventing disk I/O bloat and memory leaks.
-- **Token Cost Optimization**: Raw audio waveforms are processed locally by acoustic models rather than streamed to costly multimodal LLM APIs. Only concise, structured diagnostic evidence (`error_tags`, IPA, score) is passed to Gemini Flash (`temperature=0.2`), keeping payload under ~350 tokens.
+- **Measurement works without the LLM:** measurement (deterministic G2P, CTC alignment, phoneme scoring) is separate from the LLM. Without a Gemini key, or when the call fails, the score and the phoneme analysis still render; only the coaching text and the JP→KR translation are missing.
+- **Models load once:** Whisper, Wav2Vec2 and the phoneme recognizer are loaded once per process with `@st.cache_resource`.
+- **Temporary audio is deleted right away:** after `ffmpeg` converts the take to 16 kHz mono, the input and converted temporary files are removed. Recordings kept for the history are limited to the 50 most recent attempts.
+- **No audio goes to the LLM:** Gemini Flash (`temperature=0.2`) receives only structured evidence — error tags, IPA, score.
 
 ## Limitations & Roadmap
 
