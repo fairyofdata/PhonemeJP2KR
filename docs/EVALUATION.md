@@ -1,6 +1,6 @@
 # Empirical Evaluation
 
-Six executed experiments validate the system's core claims — including
+Seven executed experiments validate the system's core claims — including
 real Japanese-accented Korean speech (Exp 6) and a head-to-head against
 the classic GOP baseline (Exp 6b) — and a recruited-rater study (Exp 5)
 is fully designed and harness-ready.
@@ -335,6 +335,65 @@ fine-tuned, phoneme-output model would be stronger, and is exactly what
 the fine-tuning roadmap enables). Both scorers share one acoustic model,
 so their errors are not independent.
 
+## Experiment 8 — Can a vowel chart against one reference voice tell a learner which way to move?
+
+**Question.** The mouth-shape view (decision 18) shows what the acoustic
+model *heard*; a vowel chart would add what was *said*: F1/F2 of each
+vowel in the learner's recording against the same vowel in the same word
+read by the reference TTS voice, after one log-mean vocal-tract scale
+(Nearey 1978). Turning a difference into an instruction ("lower the
+jaw") is only honest if two *native* readings do not already differ by
+that much.
+
+**Method.** The 27 drill sentences, each read by the three Korean
+reference voices (SunHi, InJoon, Hyunsu) and placed by forced alignment
+on the known text — so the spread below is speaker + measurement, not
+recognition error. 「숟가락 주세요」 was skipped: 숟 is not in the
+Wav2Vec2 vocabulary, so it cannot be aligned. Every ordered voice pair is
+compared exactly as the app would (`compare_vowels`), giving 710 vowel
+tokens. A Japanese voice (Nanami) reading the rule-based katakana of each
+sentence is the positive control. Script:
+[`exp8_vowel_hint_calibration.py`](../experiments/exp8_vowel_hint_calibration.py);
+measurements: [`exp8_vowel_tokens.json`](../experiments/data/exp8_vowel_tokens.json);
+results: [`exp8_vowel_hint_calibration.json`](../experiments/results/exp8_vowel_hint_calibration.json).
+
+**Results — per token.** max(|d1|, |d2|) between two native voices
+(log ratio, 0.16 ≈ 17 %):
+
+| | p50 | p90 | p95 |
+|---|---|---|---|
+| Native vs native, 710 tokens | 0.164 | 0.496 | 0.637 |
+
+Share of native tokens that would get an instruction:
+
+| Threshold | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 | 0.35 | 0.40 |
+|---|---|---|---|---|---|---|---|
+| False-instruction rate | 71.5 % | 54.1 % | 40.3 % | 31.0 % | 22.5 % | 18.6 % | 15.5 % |
+
+No candidate reaches the 10 % target.
+
+**Results — pooled over the sentence set.** Median deviation per (voice
+pair, vowel) with at least 8 tokens. Between natives it reaches 0.202 in
+F1 (ㅡ, InJoon vs Hyunsu) and 0.101 in F2. The katakana reading's ㅓ —
+the Japanese-L1 shift the chart would most want to show — sits at
+−0.229 / −0.147 / −0.151 in F1 against the three voices: the expected
+direction (オ is closer than ㅓ), but no larger than two native voices
+differ from each other.
+
+**Interpretation.** The measurement works — a native-vs-katakana shift
+shows up in the expected direction once pooled — but against one
+reference voice it cannot separate a learner's error from ordinary
+speaker difference, per token or pooled. The app therefore gives no
+vowel instructions; the chart stays as an admin-only research view
+(decision 18).
+
+**Threats to validity.** All "speakers" are neural TTS voices, and the
+control is TTS reading katakana, not L2 speech. Natural native speakers
+probably differ *more* than three voices from one TTS vendor, which only
+strengthens the negative result. A usable version would compare against
+a native *distribution* (many speakers per vowel and context), not one
+voice — see Future Work.
+
 ---
 
 ## Future Work (evaluation)
@@ -362,3 +421,9 @@ so their errors are not independent.
 4. **Execute Experiment 7** — per-tag proficiency signal on the Exp 6
    sample ([`exp7_error_profile.py`](../experiments/exp7_error_profile.py));
    needs only the cached ASR output, no re-run.
+5. **A native vowel distribution instead of one voice** — Experiment 8
+   shows one reference voice cannot ground a vowel instruction. Measuring
+   F1/F2 per vowel and context over many native speakers would give a
+   region to compare against; a learner's pooled tendency outside that
+   region (across their own takes) could then be named. Re-run
+   Experiment 8's comparison against the region before showing it.

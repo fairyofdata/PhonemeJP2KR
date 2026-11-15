@@ -1,4 +1,4 @@
-<!-- Source: README_kr.md (Korean is the source; English and Japanese are translations) · synced 2026-10-26 -->
+<!-- Source: README_kr.md (Korean is the source; English and Japanese are translations) · synced 2026-11-15 -->
 
 # PhonemeJP2KR — phoneme-level Korean pronunciation coaching for Japanese native speakers 🧑‍🏫
 
@@ -202,7 +202,7 @@ streamlit run app.py
 1. Pick a sentence: type Korean, generate it from Japanese (「日本語から作る」), or choose a weak-point drill in the sidebar. Its standard surface pronunciation and IPA are shown immediately.
 2. Listen to the native reference (edge-tts neural voices: SunHi / InJoon / Hyunsu, chosen in the sidebar).
 3. Record with the browser mic or upload a file, then run the analysis.
-4. Read the result: the reference band and score with the change since your last attempt at the same sentence; a waveform player whose red markers (Wav2Vec2-CTC timestamps) replay each detected error; then tabs for the syllable-grouped jamo diff with named errors, the three channels aligned word by word (pick a flagged word to see its three readings, its katakana and a Japanese explanation of each tag), and the LLM coaching.
+4. Read the result: the reference band and score with the change since your last attempt at the same sentence; a waveform player whose red markers (Wav2Vec2-CTC timestamps) replay each detected error; then tabs for the syllable-grouped jamo diff with named errors, mouth-shape figures for what the model heard vs the target (「口の形」), the three channels aligned word by word (pick a flagged word to see its three readings, its katakana and a Japanese explanation of each tag), and the LLM coaching.
 5. The 学習記録 tab charts your scores, aggregates recurring errors into a weak-point profile, and reopens any past attempt in the result view — with its recording, kept for the 50 most recent attempts.
 
 A Japanese voice reading *화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳* the way Japanese learners typically do — the Nanami TTS voice speaks a kana script (はりょはん どしるる ぐりみょ ちゃずあわっね …), fed in through the admin text input (shown only when `PHONEME_ADMIN=1` is set, in the environment or `.env`) together with the Hangul and IPA transcripts of that reading. The sentence has 22 syllables carrying liaison and nasalisation (찾아왔네 → [차자완네]), tensification (춥고도 → [춥꼬도]) and coda neutralisation (곳 → [곧]).
@@ -214,6 +214,8 @@ A Japanese voice reading *화려한 도시를 그리며 찾아왔네 그 곳은 
 ![ASR channel comparison](docs/assets/demo_channels.png)
 
 *The same take in four rows — the target, what Whisper heard, the acoustic reading the score is computed from (katakana beneath) and the IPA channel — then word by word in Hangul and IPA, differing phones in red. The selected word shows why the IPA channel exists: the reading 차즈아왔네 is re-derived by the G2P into [차즈아완네], so the Hangul channel sees only the inserted vowel; compared as phones, [tɕʰadʑɯawat̚ne] also shows that nasalization was skipped ([n]→[t]). Elsewhere the take carries the textbook Japanese-L1 set (ㅡ→ㅜ, ㅕ→ㅛ, a vowel after the coda, ㅓ→ㅗ), and in five flagged words the katakana of target and reading are identical.*
+
+**Mouth shapes (the 「口の形」 tab).** For each error a picture can show, two midsagittal figures sit side by side: the typical articulation of the sound the acoustic channel heard, and that of the target. The left figure is not a measurement of the learner's tongue — it is the textbook shape of the category the model picked, and the page says so. The figures are stills of [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth)'s (MIT) articulatory model at its own calibrated targets ([`tools/capture_articulation.mjs`](tools/capture_articulation.mjs)); the instructions are a fixed table per phone pair ([`src/articulation.py`](src/articulation.py)). Lenis/aspirated/tense contrasts live in the glottis and the breath, not the mouth, so they get the instruction without figures. Vowel F1/F2 can also be measured against the same sentence read by the reference (TTS) voice ([`src/formants.py`](src/formants.py)), but two native voices already differ by a median 16 % per vowel (Experiment 8), so that chart gives no directions and stays an admin-only research view (decision 18). None of this touches the score.
 
 This take is also exported as data — [`docs/assets/demo_take.json`](docs/assets/demo_take.json), schema in [`docs/DEMO_TAKE.md`](docs/DEMO_TAKE.md) — generated from the stored record by `tools/export_demo_take.py` with no model or API call, and checked against it.
 
@@ -244,6 +246,8 @@ Known limitations of the rule engine (documented in [`src/g2p.py`](src/g2p.py)):
 - Morphology-conditioned rules depend on Kiwipiepy's POS disambiguation; genuinely ambiguous eojeols (e.g. bare 신고: noun [신고] vs verb [신꼬]) resolve to Kiwi's most probable reading
 
 Recorder noise (a button click, a throat clear) is transcribed by the LM-free acoustics channel and would score as an insertion. [`src/preprocess.py`](src/preprocess.py) drops such a chunk only when it sits at the edge of the take, is separated by a pause (CTC character offsets), and removing it raises the score — so an epenthetic vowel, which is continuous with the speech, is never removed. Noise that overlaps the speech itself is not separable this way.
+
+The left figure in 「口の形」 draws the phone category the acoustic channel picked, so it inherits that channel's recognition errors. The vowel measurement is not shown to learners: against one reference voice it cannot separate a learner's error from speaker difference (Experiment 8).
 
 Known limits of the error taxonomy ([`docs/L1_TAXONOMY.md`](docs/L1_TAXONOMY.md)): voicing, phonological-rule application (e.g. saying [합니다] without nasalization), and question intonation cannot be detected, because the acoustic channel emits spelling, which the G2P re-normalizes.
 

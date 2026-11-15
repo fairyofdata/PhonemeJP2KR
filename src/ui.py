@@ -9,6 +9,7 @@ import base64
 import json
 from html import escape
 
+from .articulation import pose_data_uri
 from .labels import describe_error, explain_error, tag_label
 
 # design tokens, mirrored in .streamlit/config.toml
@@ -165,6 +166,32 @@ h1, h2, h3 {{ letter-spacing: -0.01em; }}
 .pc-bar span {{ display: block; height: 100%; background: {ACCENT}; border-radius: 4px; }}
 .pc-bar-head .n {{ color: {MUTED}; }}
 .pc-empty {{ color: {MUTED}; font-size: 0.9rem; padding: 0.6rem 0; }}
+
+.pc-artic-intro {{ color: {MUTED}; font-size: 0.85rem; line-height: 1.6; margin: 0 0 0.7rem; }}
+.pc-artic-intro b {{ color: {INK}; }}
+.pc-artic {{ border: 1px solid {LINE}; border-radius: 12px; background: #fff;
+  padding: 0.8rem 1rem; margin-bottom: 0.7rem; }}
+.pc-artic-head {{ font-weight: 700; color: {INK}; font-size: 0.95rem; margin-bottom: 0.5rem; }}
+.pc-artic-head .kr {{ font-family: {FONT_KR}; }}
+.pc-artic-figs {{ display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.6rem; align-items: center; max-width: 600px; }}
+.pc-artic figure {{ margin: 0; }}
+.pc-artic img, .pc-artic-none {{ width: 100%; border-radius: 8px; display: block;
+  aspect-ratio: 384 / 328; }}
+.pc-artic img {{ background: #000; }}
+.pc-artic-none {{ background: #f1f3f5; display: flex; align-items: center;
+  justify-content: center; color: {MUTED}; font-size: 0.8rem; text-align: center; }}
+.pc-artic figcaption {{ font-size: 0.75rem; color: {MUTED}; margin-bottom: 0.3rem; line-height: 1.4; }}
+.pc-artic figcaption b {{ font-family: {FONT_KR}; font-size: 1rem; margin-left: 0.2rem; }}
+.pc-artic .heard figcaption b {{ color: #c92a2a; }}
+.pc-artic .target figcaption b {{ color: #2b8a3e; }}
+.pc-artic-arrow {{ font-size: 1.3rem; color: {MUTED}; }}
+.pc-artic .how {{ font-size: 0.9rem; line-height: 1.6; color: {INK}; margin: 0.6rem 0 0; }}
+.pc-artic .note {{ font-size: 0.8rem; line-height: 1.5; color: {MUTED}; margin: 0.25rem 0 0; }}
+.pc-artic-credit {{ font-size: 0.75rem; color: {MUTED}; line-height: 1.5; margin-top: 0.2rem; }}
+.pc-vchart {{ border: 1px solid {LINE}; border-radius: 12px; background: #fff;
+  padding: 0.6rem 0.8rem; max-width: 600px; }}
+.pc-vchart svg {{ width: 100%; height: auto; display: block; }}
 @media (max-width: 640px) {{
   .block-container {{ padding-top: 1.2rem; }}
   .pc-hero {{ grid-template-columns: 1fr; padding: 1.1rem; }}
@@ -453,6 +480,134 @@ def weak_points_html(weak_points, drill_by_tag, limit: int = 6) -> str:
             f'<span class="n">{n}</span></div>'
             f'<div class="pc-bar"><span style="width:{100 * n / peak:.0f}%"></span></div></div>')
     return f'<div class="pc-bars">{"".join(rows)}</div>'
+
+
+# --- mouth shapes: what the model heard vs how the target is made -------------
+
+ARTIC_INTRO = (
+    "<b>左</b>は、音響認識モデルがあなたの発音を聞き取った音を出すときの典型的な口の形です。"
+    "あなたの実際の舌や唇の動きを測ったものではないので、一致しないこともあります。"
+    "<b>右</b>が、目標の音の作り方です。"
+)
+ARTIC_CREDIT = (
+    "断面図は CHIMERA（MIT License）の調音モデルで作った模式図です。"
+    "緑 = 舌、ピンク = 唇、赤 = あご、白 = 軟口蓋（下がると息が鼻へ抜けます）。"
+)
+
+
+def _sound(jamo: str, ipa: str) -> str:
+    return escape(jamo) + (f' <span class="pc-ipa">[{escape(ipa)}]</span>' if ipa else "")
+
+
+def _figure(cls: str, caption: str, pose: str, empty: str) -> str:
+    img = (f'<img src="{pose_data_uri(pose)}" alt="">' if pose
+           else f'<div class="pc-artic-none">{escape(empty)}</div>')
+    return f'<figure class="{cls}"><figcaption>{caption}</figcaption>{img}</figure>'
+
+
+def articulation_html(contrasts: list) -> str:
+    """Side-by-side mouth shapes per detected error (src/articulation.py)."""
+    if not contrasts:
+        return ('<div class="pc-empty">断面図で比べられる誤り（母音・パッチム・平音/激音/濃音）は'
+                '検出されませんでした。</div>')
+    cards = []
+    for c in contrasts:
+        syl = f'「<span class="kr">{escape(c["syllable"])}</span>」' if c.get("syllable") else ""
+        head = f'<div class="pc-artic-head">{syl}{escape(tag_label(c["tag"]))}</div>'
+        figs = ""
+        if c.get("target_pose") or c.get("heard_pose"):
+            heard = (_sound(c["hyp"], c.get("hyp_ipa", "")) if c.get("hyp")
+                     else "（聞き取れず）")
+            figs = (
+                '<div class="pc-artic-figs">'
+                + _figure("heard", f"モデルにはこう聞こえました<br><b>{heard}</b>",
+                          c.get("heard_pose"),
+                          "音が聞き取れませんでした" if not c.get("hyp") else "図なし")
+                + '<span class="pc-artic-arrow">→</span>'
+                + _figure("target", f"目標の発音<br><b>{_sound(c['ref'], c.get('ref_ipa', ''))}</b>",
+                          c.get("target_pose"), "図なし")
+                + "</div>"
+            )
+        else:
+            heard = (f'モデルには <b class="kr">{escape(c["hyp"])}</b> に聞こえました' if c.get("hyp")
+                     else "モデルには聞き取れませんでした")
+            figs = f'<p class="note">{heard}（目標は <b class="kr">{escape(c["ref"])}</b>）。</p>'
+        how = f'<p class="how">{escape(c["how"])}</p>' if c.get("how") else ""
+        note = f'<p class="note">{escape(c["note"])}</p>' if c.get("note") else ""
+        cards.append(f'<div class="pc-artic">{head}{figs}{how}{note}</div>')
+    return (f'<p class="pc-artic-intro">{ARTIC_INTRO}</p>{"".join(cards)}'
+            f'<div class="pc-artic-credit">{ARTIC_CREDIT}</div>')
+
+
+def _ticks(lo: float, hi: float, candidates) -> list:
+    return [v for v in candidates if lo <= v <= hi]
+
+
+def vowel_chart_html(chart: dict) -> str:
+    """F2 × F1 chart of the learner's vowels against the reference voice's
+    (src/formants.py). A research view: positions only, no advice — two
+    native voices already differ this much (Experiment 8)."""
+    import math
+
+    tokens = (chart or {}).get("tokens") or []
+    if not tokens:
+        return ('<div class="pc-empty">母音の位置を測定できませんでした'
+                '（録音が短い・お手本の声が生成できなかった、などの場合に表示されません）。</div>')
+    W, H, L, R, T, B = 560, 360, 52, 18, 18, 46
+    f1s = [v for t in tokens for v in (t["f1"], t["ref_f1"])]
+    f2s = [v for t in tokens for v in (t["f2"], t["ref_f2"])]
+    f1_lo, f1_hi = min(f1s) / 1.15, max(f1s) * 1.15
+    f2_lo, f2_hi = min(f2s) / 1.12, max(f2s) * 1.12
+
+    def x(f2):   # high F2 (front) on the left
+        return L + (math.log(f2_hi) - math.log(f2)) / (math.log(f2_hi) - math.log(f2_lo)) * (W - L - R)
+
+    def y(f1):   # low F1 (close) at the top
+        return T + (math.log(f1) - math.log(f1_lo)) / (math.log(f1_hi) - math.log(f1_lo)) * (H - T - B)
+
+    parts = [f'<rect x="{L}" y="{T}" width="{W - L - R}" height="{H - T - B}" fill="#fafbfd" stroke="{LINE}"/>']
+    for v in _ticks(f2_lo, f2_hi, range(600, 3400, 400)):
+        parts.append(f'<line x1="{x(v):.1f}" y1="{T}" x2="{x(v):.1f}" y2="{H - B}" stroke="{LINE}"/>'
+                     f'<text x="{x(v):.1f}" y="{H - B + 14}" font-size="10" fill="{MUTED}" '
+                     f'text-anchor="middle">{v}</text>')
+    for v in _ticks(f1_lo, f1_hi, (200, 300, 400, 500, 600, 800, 1000, 1200)):
+        parts.append(f'<line x1="{L}" y1="{y(v):.1f}" x2="{W - R}" y2="{y(v):.1f}" stroke="{LINE}"/>'
+                     f'<text x="{L - 6}" y="{y(v) + 3:.1f}" font-size="10" fill="{MUTED}" '
+                     f'text-anchor="end">{v}</text>')
+    parts.append(f'<text x="{(L + W - R) / 2}" y="{H - 8}" font-size="11" fill="{MUTED}" '
+                 'text-anchor="middle">← 舌が前　　F2 (Hz)　　舌が奥・唇が丸い →</text>')
+    parts.append(f'<text transform="translate(13 {(T + H - B) / 2}) rotate(-90)" font-size="11" '
+                 f'fill="{MUTED}" text-anchor="middle">↑ 口が狭い　F1 (Hz)　口が広い ↓</text>')
+    for t in tokens:
+        color = "#e03131" if t["ref"] != t["hyp"] else ACCENT
+        lx, ly, rx, ry = x(t["f2"]), y(t["f1"]), x(t["ref_f2"]), y(t["ref_f1"])
+        label = escape(f'{t["syllable"]} {t["ref"]}' if t.get("syllable") else t["ref"])
+        parts.append(
+            f'<line x1="{lx:.1f}" y1="{ly:.1f}" x2="{rx:.1f}" y2="{ry:.1f}" stroke="{color}" '
+            'stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>'
+            f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="5" fill="#fff" stroke="#868e96" stroke-width="1.5"/>'
+            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="5" fill="{color}"/>'
+            f'<text x="{lx + 7:.1f}" y="{ly - 6:.1f}" font-size="12" fill="{color}" '
+            f'font-family=\'{FONT_KR}\'>{label}</text>')
+    legend = (f'<circle cx="{L + 8}" cy="{T + 12}" r="5" fill="{ACCENT}"/>'
+              f'<text x="{L + 18}" y="{T + 16}" font-size="11" fill="{INK}">あなた</text>'
+              f'<circle cx="{L + 76}" cy="{T + 12}" r="5" fill="#fff" stroke="#868e96" stroke-width="1.5"/>'
+              f'<text x="{L + 86}" y="{T + 16}" font-size="11" fill="{INK}">'
+              f'お手本（{escape(chart.get("voice") or "TTS")}）</text>')
+    svg = (f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" '
+           f'aria-label="母音の位置">{"".join(parts)}{legend}</svg>')
+
+    return f'<div class="pc-vchart">{svg}</div>'
+
+
+def vowel_chart_note(chart: dict) -> str:
+    """What the chart's positions mean and why it gives no advice."""
+    scaled = ("声道の長さの違いは、両方に共通する母音から補正しています。" if (chart or {}).get("scaled")
+              else "共通する母音が少ないため、声道の長さは補正していません。")
+    return ("研究用の表示です（管理者のみ）。● が録音から測った母音の位置、○ がお手本の声の同じ語の母音で、"
+            "赤はモデルの聞き取りが目標と違った母音です。" + scaled
+            + "ネイティブの声どうしでも母音1つあたり中央値で約16%ずれ、文全体で集計しても"
+            "日本語の読み方の影響と同じくらいの差が残るため（実験8）、ここからは発音の指示を出しません。")
 
 
 # --- waveform player (runs in a components iframe, so it carries its own CSS) --

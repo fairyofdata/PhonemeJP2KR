@@ -1,0 +1,442 @@
+{
+  "n_sentences": 26,
+  "skipped_sentences": {
+    "숟가락 주세요": [
+      "숟"
+    ]
+  },
+  "native_tokens": 710,
+  "native_spread": {
+    "p50": 0.164,
+    "p90": 0.496,
+    "p95": 0.637
+  },
+  "per_pair": {
+    "SunHi->InJoon": {
+      "n": 120,
+      "p50": 0.184,
+      "p90": 0.48
+    },
+    "SunHi->Hyunsu": {
+      "n": 117,
+      "p50": 0.17,
+      "p90": 0.502
+    },
+    "InJoon->SunHi": {
+      "n": 120,
+      "p50": 0.184,
+      "p90": 0.48
+    },
+    "InJoon->Hyunsu": {
+      "n": 118,
+      "p50": 0.139,
+      "p90": 0.488
+    },
+    "Hyunsu->SunHi": {
+      "n": 117,
+      "p50": 0.17,
+      "p90": 0.502
+    },
+    "Hyunsu->InJoon": {
+      "n": 118,
+      "p50": 0.139,
+      "p90": 0.488
+    }
+  },
+  "false_hint_rate": {
+    "0.10": 0.715,
+    "0.15": 0.541,
+    "0.20": 0.403,
+    "0.25": 0.31,
+    "0.30": 0.225,
+    "0.35": 0.186,
+    "0.40": 0.155
+  },
+  "target_false_rate": 0.1,
+  "chosen_threshold": null,
+  "pooled_min_tokens": 8,
+  "native_systematic_max": {
+    "d1": 0.202,
+    "d2": 0.101
+  },
+  "native_systematic": [
+    {
+      "learner": "SunHi",
+      "ref": "InJoon",
+      "vowel": "ㅏ",
+      "n": 39,
+      "median_d1": 0.025,
+      "median_d2": 0.065
+    },
+    {
+      "learner": "SunHi",
+      "ref": "InJoon",
+      "vowel": "ㅓ",
+      "n": 18,
+      "median_d1": 0.059,
+      "median_d2": -0.014
+    },
+    {
+      "learner": "SunHi",
+      "ref": "InJoon",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": 0.179,
+      "median_d2": 0.041
+    },
+    {
+      "learner": "SunHi",
+      "ref": "InJoon",
+      "vowel": "ㅡ",
+      "n": 14,
+      "median_d1": -0.105,
+      "median_d2": 0.096
+    },
+    {
+      "learner": "SunHi",
+      "ref": "InJoon",
+      "vowel": "ㅣ",
+      "n": 15,
+      "median_d1": -0.186,
+      "median_d2": 0.101
+    },
+    {
+      "learner": "SunHi",
+      "ref": "Hyunsu",
+      "vowel": "ㅏ",
+      "n": 37,
+      "median_d1": -0.009,
+      "median_d2": 0.059
+    },
+    {
+      "learner": "SunHi",
+      "ref": "Hyunsu",
+      "vowel": "ㅓ",
+      "n": 19,
+      "median_d1": 0.088,
+      "median_d2": 0.093
+    },
+    {
+      "learner": "SunHi",
+      "ref": "Hyunsu",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": 0.033,
+      "median_d2": -0.015
+    },
+    {
+      "learner": "SunHi",
+      "ref": "Hyunsu",
+      "vowel": "ㅡ",
+      "n": 14,
+      "median_d1": 0.07,
+      "median_d2": -0.026
+    },
+    {
+      "learner": "SunHi",
+      "ref": "Hyunsu",
+      "vowel": "ㅣ",
+      "n": 15,
+      "median_d1": -0.045,
+      "median_d2": 0.011
+    },
+    {
+      "learner": "InJoon",
+      "ref": "SunHi",
+      "vowel": "ㅏ",
+      "n": 39,
+      "median_d1": -0.025,
+      "median_d2": -0.065
+    },
+    {
+      "learner": "InJoon",
+      "ref": "SunHi",
+      "vowel": "ㅓ",
+      "n": 18,
+      "median_d1": -0.059,
+      "median_d2": 0.014
+    },
+    {
+      "learner": "InJoon",
+      "ref": "SunHi",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": -0.179,
+      "median_d2": -0.041
+    },
+    {
+      "learner": "InJoon",
+      "ref": "SunHi",
+      "vowel": "ㅡ",
+      "n": 14,
+      "median_d1": 0.105,
+      "median_d2": -0.096
+    },
+    {
+      "learner": "InJoon",
+      "ref": "SunHi",
+      "vowel": "ㅣ",
+      "n": 15,
+      "median_d1": 0.186,
+      "median_d2": -0.101
+    },
+    {
+      "learner": "InJoon",
+      "ref": "Hyunsu",
+      "vowel": "ㅏ",
+      "n": 38,
+      "median_d1": -0.009,
+      "median_d2": -0.005
+    },
+    {
+      "learner": "InJoon",
+      "ref": "Hyunsu",
+      "vowel": "ㅓ",
+      "n": 18,
+      "median_d1": -0.009,
+      "median_d2": -0.018
+    },
+    {
+      "learner": "InJoon",
+      "ref": "Hyunsu",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": -0.183,
+      "median_d2": -0.057
+    },
+    {
+      "learner": "InJoon",
+      "ref": "Hyunsu",
+      "vowel": "ㅜ",
+      "n": 8,
+      "median_d1": 0.136,
+      "median_d2": -0.019
+    },
+    {
+      "learner": "InJoon",
+      "ref": "Hyunsu",
+      "vowel": "ㅡ",
+      "n": 14,
+      "median_d1": 0.202,
+      "median_d2": -0.086
+    },
+    {
+      "learner": "InJoon",
+      "ref": "Hyunsu",
+      "vowel": "ㅣ",
+      "n": 14,
+      "median_d1": 0.102,
+      "median_d2": -0.061
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "SunHi",
+      "vowel": "ㅏ",
+      "n": 37,
+      "median_d1": 0.009,
+      "median_d2": -0.059
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "SunHi",
+      "vowel": "ㅓ",
+      "n": 19,
+      "median_d1": -0.088,
+      "median_d2": -0.093
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "SunHi",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": -0.033,
+      "median_d2": 0.015
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "SunHi",
+      "vowel": "ㅡ",
+      "n": 14,
+      "median_d1": -0.07,
+      "median_d2": 0.026
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "SunHi",
+      "vowel": "ㅣ",
+      "n": 15,
+      "median_d1": 0.045,
+      "median_d2": -0.011
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "InJoon",
+      "vowel": "ㅏ",
+      "n": 38,
+      "median_d1": 0.009,
+      "median_d2": 0.005
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "InJoon",
+      "vowel": "ㅓ",
+      "n": 18,
+      "median_d1": 0.009,
+      "median_d2": 0.018
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "InJoon",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": 0.183,
+      "median_d2": 0.057
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "InJoon",
+      "vowel": "ㅜ",
+      "n": 8,
+      "median_d1": -0.136,
+      "median_d2": 0.019
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "InJoon",
+      "vowel": "ㅡ",
+      "n": 14,
+      "median_d1": -0.202,
+      "median_d2": 0.086
+    },
+    {
+      "learner": "Hyunsu",
+      "ref": "InJoon",
+      "vowel": "ㅣ",
+      "n": 14,
+      "median_d1": -0.102,
+      "median_d2": 0.061
+    }
+  ],
+  "jp_kana_systematic": [
+    {
+      "learner": "jp_kana",
+      "ref": "SunHi",
+      "vowel": "ㅏ",
+      "n": 37,
+      "median_d1": 0.01,
+      "median_d2": -0.043
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "SunHi",
+      "vowel": "ㅓ",
+      "n": 19,
+      "median_d1": -0.229,
+      "median_d2": 0.016
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "SunHi",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": -0.01,
+      "median_d2": 0.074
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "SunHi",
+      "vowel": "ㅡ",
+      "n": 12,
+      "median_d1": -0.021,
+      "median_d2": -0.036
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "SunHi",
+      "vowel": "ㅣ",
+      "n": 16,
+      "median_d1": 0.055,
+      "median_d2": 0.049
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "InJoon",
+      "vowel": "ㅏ",
+      "n": 37,
+      "median_d1": -0.025,
+      "median_d2": 0.025
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "InJoon",
+      "vowel": "ㅓ",
+      "n": 18,
+      "median_d1": -0.147,
+      "median_d2": 0.072
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "InJoon",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": 0.069,
+      "median_d2": 0.043
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "InJoon",
+      "vowel": "ㅡ",
+      "n": 12,
+      "median_d1": -0.143,
+      "median_d2": 0.022
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "InJoon",
+      "vowel": "ㅣ",
+      "n": 16,
+      "median_d1": -0.093,
+      "median_d2": 0.13
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "Hyunsu",
+      "vowel": "ㅏ",
+      "n": 35,
+      "median_d1": 0.031,
+      "median_d2": 0.024
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "Hyunsu",
+      "vowel": "ㅓ",
+      "n": 19,
+      "median_d1": -0.151,
+      "median_d2": 0.067
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "Hyunsu",
+      "vowel": "ㅔ",
+      "n": 10,
+      "median_d1": -0.158,
+      "median_d2": -0.017
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "Hyunsu",
+      "vowel": "ㅡ",
+      "n": 12,
+      "median_d1": 0.001,
+      "median_d2": -0.011
+    },
+    {
+      "learner": "jp_kana",
+      "ref": "Hyunsu",
+      "vowel": "ㅣ",
+      "n": 15,
+      "median_d1": 0.041,
+      "median_d2": 0.064
+    }
+  ]
+}

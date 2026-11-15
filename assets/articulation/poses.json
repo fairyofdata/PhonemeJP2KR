@@ -1,0 +1,29 @@
+{
+  "about": "Articulator poses for the mouth-shape view (src/articulation.py). Values are CHIMERA's own: vowels are its calibrated male-body targets (crates/chimera/src/phonetics/vowelTargets.generated.json), closures its place templates (crates/chimera/src/phonetics/inventory.rs) over the [a] pose with the jaw half raised. velum: -0.25 = shut (oral), 1.0 = open (nasal). Rendered by tools/capture_articulation.mjs.",
+  "source": "https://github.com/jamesondh/chimera-vocal-synth (MIT)",
+  "body": "male",
+  "poses": {
+    "vowel_eo": {"ipa": "ʌ", "tipFree": true,
+      "artic": {"tbX": 1.955, "tbY": 6.23, "jaw": 1.022, "lipAp": 0.76, "lipProt": 0, "lipWidth": 0.607, "root": 0.212, "larynx": 0.053, "ttCurl": 0, "velum": -0.25}},
+    "vowel_o": {"ipa": "o", "tipFree": true,
+      "artic": {"tbX": 1.519, "tbY": 6.592, "jaw": 0.668, "lipAp": 0.405, "lipProt": 0.597, "lipWidth": 0.027, "root": 0.227, "larynx": 0.061, "ttCurl": 0, "velum": -0.25}},
+    "vowel_eu": {"ipa": "ɯ", "tipFree": true,
+      "artic": {"tbX": 2.715, "tbY": 7.625, "jaw": 0.176, "lipAp": 0.187, "lipProt": 0.348, "lipWidth": 0.55, "root": 0.784, "larynx": 0.284, "ttCurl": 0, "velum": -0.25}},
+    "vowel_u": {"ipa": "u", "tipFree": true,
+      "artic": {"tbX": 2.419, "tbY": 7.428, "jaw": 0.203, "lipAp": 0.291, "lipProt": 1.4, "lipWidth": 0.065, "root": 0.402, "larynx": 0.252, "ttCurl": 0, "velum": -0.25}},
+    "vowel_i": {"ipa": "i", "tipFree": true,
+      "artic": {"tbX": 3.683, "tbY": 7.739, "jaw": 0.413, "lipAp": 1.046, "lipProt": 0, "lipWidth": 1, "root": 0.514, "larynx": 0.798, "ttCurl": 0, "velum": -0.25}},
+    "coda_p": {"ipa": "p̚", "tipFree": true,
+      "artic": {"tbX": 2.292, "tbY": 5.667, "jaw": 0.7, "lipAp": -0.25, "lipProt": 0, "lipWidth": 1, "root": -0.373, "larynx": 0.37, "ttCurl": 0, "velum": -0.25}},
+    "coda_m": {"ipa": "m", "tipFree": true,
+      "artic": {"tbX": 2.292, "tbY": 5.667, "jaw": 0.7, "lipAp": -0.25, "lipProt": 0, "lipWidth": 1, "root": -0.373, "larynx": 0.37, "ttCurl": 0, "velum": 1.0}},
+    "coda_t": {"ipa": "t̚", "tipFree": false,
+      "artic": {"tbX": 2.292, "tbY": 5.667, "jaw": 0.7, "lipAp": 2, "lipProt": 0, "lipWidth": 1, "root": -0.373, "larynx": 0.37, "ttX": 6.25, "ttY": 9.68, "ttCurl": 0, "velum": -0.25}},
+    "coda_n": {"ipa": "n", "tipFree": false,
+      "artic": {"tbX": 2.292, "tbY": 5.667, "jaw": 0.7, "lipAp": 2, "lipProt": 0, "lipWidth": 1, "root": -0.373, "larynx": 0.37, "ttX": 6.25, "ttY": 9.68, "ttCurl": 0, "velum": 1.0}},
+    "coda_k": {"ipa": "k̚", "tipFree": true,
+      "artic": {"tbX": 2.3, "tbY": 8.35, "jaw": 0.7, "lipAp": 2, "lipProt": 0, "lipWidth": 1, "root": -0.373, "larynx": 0.37, "ttCurl": 0, "velum": -0.25}},
+    "coda_ng": {"ipa": "ŋ", "tipFree": true,
+      "artic": {"tbX": 2.3, "tbY": 8.35, "jaw": 0.7, "lipAp": 2, "lipProt": 0, "lipWidth": 1, "root": -0.373, "larynx": 0.37, "ttCurl": 0, "velum": 1.0}}
+  }
+}
