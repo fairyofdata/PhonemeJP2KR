@@ -88,3 +88,13 @@ Includes Japanese-L1 speakers — the primary candidate for fine-tuning Wav2Vec2
 KCI — parallel-corpus construction practice for the JP↔KR pair.
 
 > **Note (direction matters):** NINJAL's C-JAS corpus is *Japanese-language* speech produced by Chinese/Korean L1 learners — the reverse direction of this project. It is intentionally **not** listed as a fine-tuning source here; it would only be relevant to a future KR→JP sibling service.
+
+## 5. Mouth-shape view and vowel measurement (`src/articulation.py`, `src/formants.py`)
+
+### [CHIMERA — a physically modelled voice synthesizer](https://github.com/jamesondh/chimera-vocal-synth)
+Jameson Hodge · 2026 · MIT License · <https://chimera.audio>
+> A browser voice synthesizer that simulates air through a branched vocal tract and draws a live midsagittal head (tongue, lips, jaw, soft palate). The mouth-shape figures are stills of that head at CHIMERA's own calibrated vowel targets and consonant place templates (`assets/articulation/`, rendered by `tools/capture_articulation.mjs`). Only the drawing is used: CHIMERA's speech is not intelligible enough to serve as reference audio, and it cannot infer articulation from a recording, so it is never asked to describe the learner.
+
+### Phonetic feature systems for vowels
+Nearey · Indiana University Linguistics Club · 1978
+> Log-mean normalization: one speaker-specific scale over all formants removes most of the vocal-tract-length difference between speakers. Used in `compare_vowels`, where it is unbiased because the learner and the reference voice read the same sentence and so share the same vowels.

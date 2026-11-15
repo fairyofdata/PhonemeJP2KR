@@ -21,6 +21,7 @@ import streamlit as st
 from streamlit_mic_recorder import mic_recorder
 
 from src import ui
+from src.articulation import contrasts as articulation_contrasts
 from src.asr import (
     align_text,
     load_phone_model,
@@ -36,7 +37,8 @@ from src.database import (
     get_record, get_weak_points, init_db, save_clip, save_record,
 )
 from src.drills import DRILL_BY_TAG, DRILLS
-from src.g2p import to_ipa, to_surface
+from src.formants import compare_vowels, vowel_tokens
+from src.g2p import is_hangul_syllable, to_ipa, to_surface
 from src.ipa import compare as ipa_compare
 from src.kana import to_kana
 from src.llm import GeminiUnavailableError, generate_feedback, translate_jp_to_kr
@@ -107,8 +109,39 @@ def convert_to_wav16k(audio_bytes: bytes) -> str:
     return out_path
 
 
+def tts_path(text: str, voice: str) -> str:
+    """Where the reference voice's reading of ``text`` is cached."""
+    text_hash = hashlib.md5(text.encode()).hexdigest()
+    return os.path.join(tempfile.gettempdir(), f"tts_{text_hash}_{voice}.mp3")
+
+
+def reference_vowels(target: str, voice: str):
+    """The target read by the reference voice, its vowels measured the same
+    way as the learner's (src/formants.py). None when the TTS or the
+    alignment is unavailable; the vowel chart then does not render."""
+    text = "".join(c for c in target if is_hangul_syllable(c) or c == " ").strip()
+    if not text:
+        return None
+    try:
+        mp3 = tts_path(target, voice)
+        if not (os.path.exists(mp3) or generate_tts_audio(target, voice, mp3)):
+            return None
+        with open(mp3, "rb") as f:
+            wav_path = convert_to_wav16k(f.read())
+        try:
+            char_timestamps = align_text(wav_path, text, wav2vec_proc, wav2vec_mod)
+            waveform, _ = librosa.load(wav_path, sr=SAMPLE_RATE)
+        finally:
+            os.unlink(wav_path)
+        pairs = score_pronunciation(target, text, char_timestamps).pairs
+        return vowel_tokens(pairs, waveform, SAMPLE_RATE, target)
+    except Exception as e:  # network, ffmpeg, alignment: the chart is optional
+        print(f"reference vowels unavailable: {e}")
+        return None
+
+
 def run_analysis(target: str, audio_bytes: bytes, strip_noise: bool = True,
-                 admin: dict = None) -> dict:
+                 admin: dict = None, voice: str = "SunHi") -> dict:
     """Full pipeline. Returns a result dict stored in session_state.
 
     ``admin`` comes from the admin text input. Its ``acoustic_text``
@@ -140,6 +173,11 @@ def run_analysis(target: str, audio_bytes: bytes, strip_noise: bool = True,
         wav2vec_text, char_timestamps = cleaned.text, cleaned.char_timestamps
 
     report = score_pronunciation(target, wav2vec_text, char_timestamps)
+    # measured vowels against the reference voice reading the same sentence:
+    # a research view for admins only, it gives learners no advice (decision 18)
+    learner_vowels = (vowel_tokens(report.pairs, waveform, SAMPLE_RATE, target)
+                      if admin_enabled() else [])
+    ref_vowels = reference_vowels(target, voice) if learner_vowels else None
     result = {
         "stripped_noise": cleaned.removed if cleaned and cleaned.changed else None,
         "target": target,
@@ -161,6 +199,8 @@ def run_analysis(target: str, audio_bytes: bytes, strip_noise: bool = True,
         "phone_source": phone_source,
         # word boundaries scored as one phrase (표준발음법 §15/§18/§29 붙임)
         "linked_boundaries": report.linked,
+        "vowel_chart": (compare_vowels(learner_vowels, ref_vowels, voice)
+                        if learner_vowels and ref_vowels else None),
         "llm": None,
         "llm_error": None,
     }
@@ -290,8 +330,7 @@ def render_practice():
                         unsafe_allow_html=True)
             if st.button("お手本を聞く", icon=":material/volume_up:"):
                 voice = st.session_state.get("voice", "SunHi")
-                text_hash = hashlib.md5(target.encode()).hexdigest()
-                out_path = os.path.join(tempfile.gettempdir(), f"tts_{text_hash}_{voice}.mp3")
+                out_path = tts_path(target, voice)
                 with st.spinner("音声を生成しています…"):
                     ok = os.path.exists(out_path) or generate_tts_audio(target, voice, out_path)
                 if ok:
@@ -339,7 +378,8 @@ def render_practice():
                 try:
                     st.session_state.last_result = run_analysis(
                         target, audio_bytes,
-                        strip_noise=st.session_state.get("strip_noise", True), admin=admin)
+                        strip_noise=st.session_state.get("strip_noise", True), admin=admin,
+                        voice=st.session_state.get("voice", "SunHi"))
                 except subprocess.CalledProcessError:
                     st.error("音声ファイルを読み込めませんでした。別の形式で試してください。")
                 except ValueError as e:     # forced alignment: text the model cannot place
@@ -416,7 +456,8 @@ def render_result(res: dict):
             height=ui.player_height(len(markers)),
         )
 
-    tab_diff, tab_channels, tab_coach = st.tabs(["音素の比較", "聞こえ方", "コーチング"])
+    tab_diff, tab_mouth, tab_channels, tab_coach = st.tabs(
+        ["音素の比較", "口の形", "聞こえ方", "コーチング"])
     with tab_diff:
         st.caption("上段が実際の発音、置き換えの場合は下段に本来の音を表示します。")
         st.markdown(res["diff_html"], unsafe_allow_html=True)
@@ -427,6 +468,8 @@ def render_result(res: dict):
             st.caption("サイドバーの「弱点ドリル」で、"
                        + "・".join(f"「{DRILL_BY_TAG[t]['label']}」" for t in sorted(drills))
                        + " を練習できます。")
+    with tab_mouth:
+        render_mouth(res)
     with tab_channels:
         render_channels(res)
     with tab_coach:
@@ -443,6 +486,27 @@ def render_result(res: dict):
                     icon=":material/info:")
             if res.get("llm_error"):
                 st.caption(res["llm_error"])
+
+
+def render_mouth(res: dict):
+    """What the model heard vs how the target is made, then the measured vowels."""
+    # re-scored rather than stored: the alignment is deterministic and cheap,
+    # and records saved before this view still get it
+    pairs = score_pronunciation(res["target"], res["wav2vec_text"],
+                                linked=res.get("linked_boundaries")).pairs
+    st.markdown("##### モデルの聞き取りと、目標の発音の作り方")
+    st.markdown(ui.articulation_html(articulation_contrasts(pairs, res["target"])),
+                unsafe_allow_html=True)
+    if not admin_enabled():
+        return
+    st.markdown("##### 母音の位置（測定・研究用）")
+    chart = res.get("vowel_chart")
+    if not chart or not chart.get("tokens"):
+        st.caption("この記録には母音の測定データがありません（管理者モードで分析した記録にだけ付きます。"
+                   "お手本の声が生成できなかった場合や、整列できない音節を含む文でも付きません）。")
+        return
+    st.caption(ui.vowel_chart_note(chart))
+    st.markdown(ui.vowel_chart_html(chart), unsafe_allow_html=True)
 
 
 @st.cache_data(show_spinner=False)
