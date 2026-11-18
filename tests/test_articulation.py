@@ -86,3 +86,18 @@ def test_html_escapes_and_handles_empty():
                                "hyp_ipa": evil, "syllable": evil, "target_pose": None,
                                "heard_pose": None, "how": evil, "note": evil}])
     assert "<script>" not in html
+
+
+def test_every_error_type_gets_a_card_before_repeats():
+    # the demo sentence: three epentheses and two ㅡ/ㅜ swaps come first, but
+    # the ㅓ/ㅗ and both coda cards must still be shown
+    target = "화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳"
+    hyp = "하료한 도시루루 구리묘 차즈아왔네 구 고순 추부고도 호무항 곡"
+    pairs = score_pronunciation(target, hyp).pairs
+    every = contrasts(pairs, target, limit=99)
+    cs = contrasts(pairs, target, limit=6)
+    tags = [c["tag"] for c in cs]
+    assert len(every) > 6 and len(cs) == 6
+    assert {"vowel_ʌ_o_confusion", "nasal_coda_confusion", "stop_coda_confusion"} <= set(tags)
+    assert len(set(tags)) == 6                     # six types, no repeat yet
+    assert cs == [c for c in every if c in cs]      # still in sentence order

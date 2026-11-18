@@ -51,6 +51,7 @@ This system enforces a strict separation:
 | **Measurement** | Rule-based G2P (표준발음법) + jamo alignment | Deterministic, unit-tested, reproducible |
 | **Perception probe** | Whisper (strong internal LM) vs Wav2Vec2-CTC (no LM) | The *gap* between the two separates intelligibility from acoustics |
 | **Phone channel** | Multilingual phoneme recognizer (IPA) or given IPA, compared without the G2P | Names skipped phonological rules the Hangul channels cannot see — experimental |
+| **Visualization** | Mouth-shape figures (CHIMERA) for the phone the model heard vs the target, with fixed instructions | Claims nothing about the learner's mouth; no vowel instructions without evidence (Exp 8) |
 | **Interpretation** | Gemini Flash (newest model that answers, from a fallback list), fed structured evidence (error tags, IPA, score) | Used only for pedagogy: coaching text |
 
 The same audio always yields the same score. If the LLM is unavailable, the full quantitative analysis still renders.
@@ -72,7 +73,9 @@ flowchart TD
     P --> I["IPA comparison without the G2P<br/>names skipped rules (rule_*_missed)"]
     I --> W
     S --> L["Gemini Flash<br/>interprets structured evidence only"]
-    L --> U["UI: score vs Exp 6 reference band · waveform error markers<br/>jamo diff · three channels word by word · coaching"]
+    S --> M["Mouth-shape contrast (display)<br/>heard phone vs target phone<br/>CHIMERA figures + fixed instructions"]
+    M --> U
+    L --> U["UI: score vs Exp 6 reference band · waveform error markers<br/>jamo diff · mouth shapes · three channels word by word · coaching"]
     S --> U
     W --> U
 ```
@@ -154,7 +157,7 @@ The bibliography with abstracts is in [`docs/REFERENCES.md`](docs/REFERENCES.md)
 
 ## Empirical Validation
 
-Six reproducible experiments have been run (1, 2, 3, 4, 6, 6b). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
+Seven reproducible experiments have been run (1, 2, 3, 4, 6, 6b, 8). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
 
 | # | Question | Result |
 |---|---|---|
@@ -164,6 +167,7 @@ Six reproducible experiments have been run (1, 2, 3, 4, 6, 6b). Experiment 5, a 
 | 4 | Does the score track error *severity*? (graded 0–3 injection) | **Spearman ρ = −0.702** [95% CI −0.928, −0.325]; mean score strictly decreasing by severity (91.8→74.8), 87% monotonic steps. The scoring half runs in CI on fixed ASR outputs; TTS and ASR do not. A 2026-10 re-run with re-synthesized audio gave ρ = −0.599 [−0.871, −0.175] — both are kept (see [EVALUATION](docs/EVALUATION.md)). |
 | 6 | Does the score carry signal on **real Japanese-accented speech**? (615 clips, 198 speakers, AI-Hub L2 corpus) | **Yes, ordinally** — AUC 0.818 separating 상/하 speech-level ratings, ρ = 0.473 vs human ratings; detects transcriber-noted reading deviations at AUC 0.717. Also measures the ASR noise floor (mean 79.6 on faithful readings): absolute scores are not calibrated until the acoustic model is accent-tuned. |
 | 6b | Does it beat the classic **GOP baseline** (Witt & Young, 2000)? | **Yes, on every axis** — same 615 clips, same acoustic model, CTC likelihood-ratio GOP: 상/하 AUC 0.818 vs 0.606, ρ vs human ratings 0.473 vs 0.153, deviation detection 0.717 vs 0.635. Independent real-data support for scoring text-level similarity over raw model confidences. |
+| 8 | Can a vowel's F1/F2 against one reference (TTS) voice ground an instruction like "lower the jaw"? | **No** — two native voices already differ by a median 17 % per vowel (log ratio 0.16); even a 0.40 threshold flags 15.5 % of native vowels. Pooled over 26 sentences, native differences (up to 0.20 in F1) match the Japanese-style ㅓ shift (−0.15 to −0.23). No vowel instructions; the measurement is an admin-only research view (decision 18). |
 
 ![ROC: jamo-alignment score vs CTC-GOP baseline](docs/assets/exp6_roc.png)
 
@@ -171,7 +175,7 @@ The recruited-rater correlation study with pronunciation-specific ratings (Exper
 
 ## Installation
 
-**Windows, in one step:** clone the repository and double-click `run_app.bat`. It creates `.venv`, installs the requirements on the first run (about 2 GB, torch included), and starts the app; later runs start in seconds. `run_app.bat --update` reinstalls the requirements after a `git pull`.
+**Windows, in one step:** clone the repository and double-click `run_app.bat`. It creates `.venv`, installs the requirements on the first run (about 2 GB, torch included), and starts the app; later runs start in seconds. `run_app.bat --update` reinstalls the requirements after a `git pull`. If 「お手本を聞く」 plays nothing, edge-tts is older than 7.3.1 (7.2.8 and older are refused with HTTP 403); the same command updates it. If Windows Smart App Control blocks kiwipiepy's DLL (`_kiwipiepy.pyd`), the G2P runs without its morphology rules and some standard pronunciations change (맛없다 → [마섭따]); `python -m pytest tests/ -q` passing in full is the check.
 
 Manual setup, or on macOS / Linux:
 
@@ -225,7 +229,7 @@ This take is also exported as data — [`docs/assets/demo_take.json`](docs/asset
 
 ## Testing
 
-The linguistic core is fully unit-tested: 60+ surface-form conversions verified against Standard Korean pronunciation — including morphology-conditioned rules and regression guards for boundary false-positives — plus IPA mapping, alignment ops, CTC timestamp threading, statistics helpers, and every L1 error tag. Around the core: the reference bands read from the Exp 6 results, API-key resolution (env var → `.env` → secrets), history persistence with clip pruning, edge-noise rules (including the cases that must *not* be stripped), CTC forced alignment for the admin input, the IPA channel (all six skipped-rule tags, notation normalization, display allophony), the word-level alignment of the unspaced acoustic output and the katakana table (including the contrasts it must merge), and the UI markup — syllable grouping and escaping of learner/ASR/LLM text.
+The linguistic core is fully unit-tested: 60+ surface-form conversions verified against Standard Korean pronunciation — including morphology-conditioned rules and regression guards for boundary false-positives — plus IPA mapping, alignment ops, CTC timestamp threading, statistics helpers, and every L1 error tag. Around the core: the reference bands read from the Exp 6 results, API-key resolution (env var → `.env` → secrets), history persistence with clip pruning, edge-noise rules (including the cases that must *not* be stripped), CTC forced alignment for the admin input, the IPA channel (all six skipped-rule tags, notation normalization, display allophony), the word-level alignment of the unspaced acoustic output and the katakana table (including the contrasts it must merge), the mouth-shape contrasts (figures and instructions per error type, card selection), formant measurement checked on synthetic vowels with speaker scaling, and the UI markup — syllable grouping and escaping of learner/ASR/LLM text.
 
 ```bash
 pip install -r requirements-dev.txt

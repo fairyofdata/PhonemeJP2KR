@@ -145,10 +145,15 @@ def _contrast(pairs, idx: int, tag: str, target_text: str):
     return item
 
 
-def contrasts(pairs, target_text: str, limit: int = 6) -> list:
-    """Mouth-shape contrasts for the errors in an alignment, in order of
-    appearance, one per (tag, target, heard) — a repeated error is shown once."""
-    out, seen = [], set()
+def contrasts(pairs, target_text: str, limit: int = 8) -> list:
+    """Mouth-shape contrasts for the errors in an alignment, one per
+    (tag, target, heard) — a repeated error is shown once.
+
+    When there are more than ``limit``, every error type gets a card before
+    any type gets a second one, and within a type a card with both figures
+    comes first; the chosen cards keep their order in the sentence.
+    """
+    found, seen = [], set()
     for i, p in enumerate(pairs):
         if p.op == "match":
             continue
@@ -159,10 +164,19 @@ def contrasts(pairs, target_text: str, limit: int = 6) -> list:
         if not item:
             continue
         key = (item["tag"], item["ref"], item["hyp"])
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(item)
-        if len(out) >= limit:
-            break
-    return out
+        if key not in seen:
+            seen.add(key)
+            found.append(item)
+    if len(found) <= limit:
+        return found
+
+    def both_figures(item):
+        return bool(item["target_pose"] and item["heard_pose"])
+
+    order = {id(c): n for n, c in enumerate(found)}
+    firsts, rest, tags = [], [], set()
+    for c in sorted(found, key=lambda c: (not both_figures(c), order[id(c)])):
+        (rest if c["tag"] in tags else firsts).append(c)
+        tags.add(c["tag"])
+    chosen = (firsts + rest)[:limit]
+    return sorted(chosen, key=lambda c: order[id(c)])
