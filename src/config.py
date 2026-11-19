@@ -81,6 +81,21 @@ def get_gemini_api_key() -> str | None:
     return None
 
 
+# When every Gemini model fails (overloaded, out of time, quota), coaching and
+# translation fall back to OpenAI if OPENAI_API_KEY is set. Override the
+# order with OPENAI_MODELS="model-a,model-b".
+OPENAI_MODELS = tuple(m.strip() for m in os.environ.get("OPENAI_MODELS", "").split(",") if m.strip()) or (
+    "gpt-6.2-sol",
+    "gpt-5.5",
+)
+
+
+def get_openai_api_key() -> str | None:
+    """The OpenAI key for the fallback: env var → .env. None turns it off."""
+    key = os.environ.get("OPENAI_API_KEY") or read_env_file().get("OPENAI_API_KEY")
+    return key.strip() if key else None
+
+
 def admin_enabled() -> bool:
     """Whether to offer the admin check/demo input (「テキスト」).
 
