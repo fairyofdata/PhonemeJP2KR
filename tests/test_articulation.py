@@ -3,7 +3,8 @@
 import json
 
 from src.articulation import (
-    ASSET_DIR, CODA_POSES, LARYNGEAL_NOTE, VOWEL_POSES, contrasts, pose_data_uri, poses,
+    ASSET_DIR, CODA_POSES, FIGURE_TAGS, LARYNGEAL_NOTE, VOWEL_POSES, contrasts, pose_data_uri,
+    poses,
 )
 from src.scoring import score_pronunciation
 from src.ui import ARTIC_INTRO, articulation_html
@@ -89,10 +90,10 @@ def test_html_escapes_and_handles_empty():
 
 
 def test_every_error_type_gets_a_card_before_repeats():
-    # the demo sentence: three epentheses and two ㅡ/ㅜ swaps come first, but
-    # the ㅓ/ㅗ and both coda cards must still be shown
+    # the README demo take (record 13): two epentheses come first in the
+    # sentence, but the ㅓ/ㅗ and both coda cards must still be shown
     target = "화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳"
-    hyp = "하료한 도시루루 구리묘 차즈아왔네 구 고순 추부고도 호무항 곡"
+    hyp = "하료한 도시를 그리며 차즈아와네 그 고순 추부고도 호망 곡"
     pairs = score_pronunciation(target, hyp).pairs
     every = contrasts(pairs, target, limit=99)
     cs = contrasts(pairs, target, limit=6)
@@ -101,3 +102,6 @@ def test_every_error_type_gets_a_card_before_repeats():
     assert {"vowel_ʌ_o_confusion", "nasal_coda_confusion", "stop_coda_confusion"} <= set(tags)
     assert len(set(tags)) == 6                     # six types, no repeat yet
     assert cs == [c for c in every if c in cs]      # still in sentence order
+    # at the default limit the take shows every figure type but ㅢ, once each
+    shown = [c["tag"] for c in contrasts(pairs, target)]
+    assert sorted(shown) == sorted(FIGURE_TAGS - {"diphthong_ɰi_monophthongization"})

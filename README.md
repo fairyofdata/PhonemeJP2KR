@@ -52,7 +52,7 @@ This system enforces a strict separation:
 | **Perception probe** | Whisper (strong internal LM) vs Wav2Vec2-CTC (no LM) | The *gap* between the two separates intelligibility from acoustics |
 | **Phone channel** | Multilingual phoneme recognizer (IPA) or given IPA, compared without the G2P | Names skipped phonological rules the Hangul channels cannot see — experimental |
 | **Visualization** | Mouth-shape figures (CHIMERA) for the phone the model heard vs the target, with fixed instructions | Claims nothing about the learner's mouth; no vowel instructions without evidence (Exp 8) |
-| **Interpretation** | Gemini Flash (newest model that answers, from a fallback list), fed structured evidence (error tags, IPA, score) | Used only for pedagogy: coaching text |
+| **Interpretation** | Gemini Flash (newest model that answers, from a fallback list; OpenAI if all fail), fed structured evidence (error tags, IPA, score) | Used only for pedagogy: coaching text |
 
 The same audio always yields the same score. If the LLM is unavailable, the full quantitative analysis still renders.
 
@@ -195,7 +195,7 @@ $env:GEMINI_API_KEY = "your-key"
 export GEMINI_API_KEY="your-key"
 ```
 
-Alternatively put `GEMINI_API_KEY=your-key` in a `.env` file at the project root (gitignored), or `GEMINI_API_KEY = "your-key"` in `.streamlit/secrets.toml`. Resolution order: environment variable → `.env` → Streamlit secrets. Without a key, scoring and the phoneme analysis still work; only the coaching text and JP→KR translation are unavailable.
+Alternatively put `GEMINI_API_KEY=your-key` in a `.env` file at the project root (gitignored), or `GEMINI_API_KEY = "your-key"` in `.streamlit/secrets.toml`. Resolution order: environment variable → `.env` → Streamlit secrets. Without a key, scoring and the phoneme analysis still work; only the coaching text and JP→KR translation are unavailable. With `OPENAI_API_KEY` set the same way (environment variable or `.env`), coaching and translation fall back to OpenAI when every Gemini model is overloaded or times out (model order: `OPENAI_MODELS`).
 
 ## Usage
 
@@ -209,7 +209,7 @@ streamlit run app.py
 4. Read the result: the reference band and score with the change since your last attempt at the same sentence; a waveform player whose red markers (Wav2Vec2-CTC timestamps) replay each detected error; then tabs for the syllable-grouped jamo diff with named errors, mouth-shape figures for what the model heard vs the target (「口の形」), the three channels aligned word by word (pick a flagged word to see its three readings, its katakana and a Japanese explanation of each tag), and the LLM coaching.
 5. The 学習記録 tab charts your scores, aggregates recurring errors into a weak-point profile, and reopens any past attempt in the result view — with its recording, kept for the 50 most recent attempts.
 
-A Japanese voice reading *화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳* the way Japanese learners typically do — the Nanami TTS voice speaks a kana script (はりょはん どしるる ぐりみょ ちゃずあわっね …), fed in through the admin text input (shown only when `PHONEME_ADMIN=1` is set, in the environment or `.env`) together with the Hangul and IPA transcripts of that reading. The sentence has 22 syllables carrying liaison and nasalisation (찾아왔네 → [차자완네]), tensification (춥고도 → [춥꼬도]) and coda neutralisation (곳 → [곧]).
+*화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳* read with errors common among Japanese learners. The audio comes from the admin text input (shown only when `PHONEME_ADMIN=1` is set, in the environment or `.env`): the Korean TTS voice SunHi reads the erroneous reading (하료한 도시를 그리며 차즈아와네 그 고순 추부고도 호망 곡), given together with the Hangul and IPA transcripts of that reading. A Japanese voice (Nanami) reading a kana script is the other option, but kana cannot carry ㅡ, ㅕ or a ㄹ coda, so even the words read correctly would come out wrong. The sentence has 22 syllables carrying liaison and nasalisation (찾아왔네 → [차자완네]), tensification (춥고도 → [춥꼬도]) and coda neutralisation (곳 → [곧]), and the reading is built to show as many of the app's error types as one sentence allows, each once: ten in the acoustic channel (a vowel after the coda, a dropped coda, ㅓ/ㅗ, ㅕ/ㅛ and ㅡ/ㅜ confusion, lenis/aspirated/tense confusion, nasal coda ㄴ→ㅇ, stop coda ㄷ→ㄱ, a substituted sound, a dropped sound), plus three skipped rules in the IPA channel (nasalisation, tensification, liaison). 도시를, 그리며 and 그 are read correctly and show no error. 험한 → [호망] models 「ん」 taking the place of the following 「ご」 ([ŋ]); 곳 → [곡] models a final 「っ」 (a glottal stop) heard as a ㄱ coda. Only ㅢ and lateralisation, aspiration and palatalisation are missing — the sentence has none of them.
 
 ![Score, waveform markers and the jamo diff](docs/assets/demo_phoneme_diff.png)
 
@@ -217,15 +217,19 @@ A Japanese voice reading *화려한 도시를 그리며 찾아왔네 그 곳은 
 
 ![ASR channel comparison](docs/assets/demo_channels.png)
 
-*The same take in four rows — the target, what Whisper heard, the acoustic reading the score is computed from (katakana beneath) and the IPA channel — then word by word in Hangul and IPA, differing phones in red. The selected word shows why the IPA channel exists: the reading 차즈아왔네 is re-derived by the G2P into [차즈아완네], so the Hangul channel sees only the inserted vowel; compared as phones, [tɕʰadʑɯawat̚ne] also shows that nasalization was skipped ([n]→[t]). Elsewhere the take carries the textbook Japanese-L1 set (ㅡ→ㅜ, ㅕ→ㅛ, a vowel after the coda, ㅓ→ㅗ), and in five flagged words the katakana of target and reading are identical.*
+*The same take in four rows — the target, what Whisper heard, the acoustic reading the score is computed from (katakana beneath) and the IPA channel — then word by word in Hangul and IPA, differing phones in red. The selected word shows why the IPA channel exists: compared in Hangul, 차즈아와네 is only an inserted vowel (ㅡ after ㅈ) and a dropped ㄴ coda; compared as phones, [tɕʰadʑɯawat̚ne] shows that the coda did not vanish but stayed as the spelled [t̚] — nasalisation was skipped ([n]→[t]). Katakana cannot tell ㅓ/ㅗ, ㅡ/ㅜ or the ㄴ/ㅇ codas apart, so 곳은 read as [고순] is コスン for target and reading alike; Whisper, for its part, corrects the same word back to 곳은 from context.*
 
 **Mouth shapes (the 「口の形」 tab).** For each error a picture can show, two midsagittal figures sit side by side: the typical articulation of the sound the acoustic channel heard, and that of the target. The left figure is not a measurement of the learner's tongue — it is the textbook shape of the category the model picked, and the page says so. The figures are stills of [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth)'s (MIT) articulatory model at its own calibrated targets ([`tools/capture_articulation.mjs`](tools/capture_articulation.mjs)); the instructions are a fixed table per phone pair ([`src/articulation.py`](src/articulation.py)). Lenis/aspirated/tense contrasts live in the glottis and the breath, not the mouth, so they get the instruction without figures. Vowel F1/F2 can also be measured against the same sentence read by the reference (TTS) voice ([`src/formants.py`](src/formants.py)), but two native voices already differ by a median 16 % per vowel (Experiment 8), so that chart gives no directions and stays an admin-only research view (decision 18). None of this touches the score.
+
+![Mouth-shape contrasts](docs/assets/demo_mouth.png)
+
+*One card per error type, in sentence order (up to eight): the shape of the sound the model heard on the left, the target on the right. A dropped coda gets the target figure only; lenis/aspirated/tense confusion gets the instruction without figures.*
 
 This take is also exported as data — [`docs/assets/demo_take.json`](docs/assets/demo_take.json), schema in [`docs/DEMO_TAKE.md`](docs/DEMO_TAKE.md) — generated from the stored record by `tools/export_demo_take.py` with no model or API call, and checked against it.
 
 ![Coaching](docs/assets/demo_coaching.png)
 
-*The LLM only interprets that evidence — it names the error in Japanese and says what to do with the mouth, and never recomputes the score.*
+*The LLM only interprets that evidence — it names the error in Japanese and says what to do with the mouth, and never recomputes the score. Coaching tries Gemini first and, when every Gemini model is overloaded or times out, falls back to OpenAI if a key is set in `.env`; this one was written that way by gpt-6.2-sol.*
 
 ## Testing
 
