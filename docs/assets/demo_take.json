@@ -1,28 +1,29 @@
 {
   "schema": "phonemejp2kr.demo_take/1",
-  "generated_at": "2026-09-29T17:33:04+00:00",
+  "generated_at": "2026-11-19T17:19:00+00:00",
   "source": {
-    "record_id": 10,
-    "recorded_at": "2026-09-22 06:07:59",
+    "record_id": 13,
+    "recorded_at": "2026-11-19 23:58:18",
     "input": {
-      "tts_text": "はりょはん どしるる ぐりみょ ちゃずあわっね ぐ ごすん ちゅぶごど ほむはん ごっ",
-      "voice": "ja-JP-NanamiNeural",
-      "acoustic_text": "하료한 도시루루 구리묘 차즈아왔네 구 고순 추부고도 호무한 곳",
-      "phone_ipa": "haɾjohan toɕiɾuɾu kuɾimjo tɕʰadʑɯawat̚ne ku kosun tɕʰubuɡodo homuhan kot̚"
+      "tts_text": "하료한 도시를 그리며 차즈아와네 그 고순 추부고도 호망 곡",
+      "voice": "ko-KR-SunHiNeural",
+      "acoustic_text": "하료한 도시를 그리며 차즈아와네 그 고순 추부고도 호망 곡",
+      "phone_ipa": "haɾjohan toɕiɾɯɭ kɯɾimjʌ tɕʰadʑɯawat̚ne kɯ kot̚un tɕʰubuɡodo homaŋ kok̚"
     },
     "screenshots": [
       "docs/assets/demo_phoneme_diff.png",
+      "docs/assets/demo_mouth.png",
       "docs/assets/demo_channels.png",
       "docs/assets/demo_coaching.png"
     ]
   },
   "versions": {
     "app": "0.1.0",
-    "git_commit": "1549cb4",
+    "git_commit": "705b761",
     "g2p_morphology": "kiwipiepy 0.23.2",
     "whisper": "openai/whisper-small",
     "wav2vec2": "kresnik/wav2vec2-large-xlsr-korean",
-    "coaching_llm": "gemini-3.6-flash"
+    "coaching_llm": "gpt-6.2-sol"
   },
   "target": {
     "text": "화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳",
@@ -34,35 +35,35 @@
   "channels": {
     "heard": {
       "model": "openai/whisper-small",
-      "text": "하려한 도시르르 그리미오차즈 아왓네 구고순 추부고도 홈한국",
-      "ipa": "haɾjʌhan toɕiɾɯɾɯ kɯɾimiotɕʰadʑɯ awanne kuɡosun tɕʰubuɡodo homhanɡuk̚",
+      "text": "하료한 도시를 그리며 차지하와 내 그곳은 추부고도 호망고",
+      "ipa": "haɾjohan toɕiɾɯɭ kɯɾimjʌ tɕʰadʑihawa nɛ kɯɡosɯn tɕʰubuɡodo homaŋɡo",
       "scored": false,
       "role": "What a listener model understood; its language model corrects toward plausible Korean. Display only."
     },
     "phones": {
       "source": "admin",
       "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
-      "text": "haɾjohan toɕiɾuɾu kuɾimjo tɕʰadʑɯawat̚ne ku kosun tɕʰubuɡodo homuhan kot̚",
-      "score": 75,
+      "text": "haɾjohan toɕiɾɯɭ kɯɾimjʌ tɕʰadʑɯawat̚ne kɯ kodun tɕʰubuɡodo homaŋ kok̚",
+      "score": 77,
       "scored": false,
       "role": "Phones compared with the target's surface IPA without passing the G2P, so a skipped phonological rule is visible (rule_*_missed). Experimental."
     },
     "acoustic": {
       "model": "kresnik/wav2vec2-large-xlsr-korean",
-      "text": "하료한 도시루루 구리묘 차즈아왔네 구 고순 추부고도 호무한 곳",
-      "ipa": "haɾjohan toɕiɾuɾu kuɾimjo tɕʰadʑɯawanne ku kosun tɕʰubuɡodo homuhan kot̚",
+      "text": "하료한 도시를 그리며 차즈아와네 그 고순 추부고도 호망 곡",
+      "ipa": "haɾjohan toɕiɾɯɭ kɯɾimjʌ tɕʰadʑɯawane kɯ kosun tɕʰubuɡodo homaŋ kok̚",
       "scored": true,
       "role": "Acoustic recognition without a language model; the score and all scored error tags come from this channel.",
       "stripped_edge_noise": null,
       "katakana": {
-        "text": "ハリョハン トシルル クリミョ チャジュアワンネ ク コスン チュブゴド ホムハン コッ",
+        "text": "ハリョハン トシルル クリミョ チャジュアワネ ク コスン チュブゴド ホマン コク",
         "is_channel": false,
         "method": "rule-based transliteration of the surface jamo (src/kana.py); merges lenis/aspirated/tense, ㅓ/ㅗ, ㅡ/ㅜ, ㄴ/ㅇ codas"
       }
     }
   },
   "score": {
-    "value": 76,
+    "value": 78,
     "definition": "round(100 × (1 − jamo PER)), acoustic vs target",
     "calibrated": false
   },
@@ -75,7 +76,7 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "haɾjʌhan",
+      "heard_ipa": "haɾjohan",
       "acoustic_ipa": "haɾjohan",
       "acoustic_ipa_diff": [
         [
@@ -170,7 +171,7 @@
           "explanation_ja": "[jʌ]（唇を丸めない）が [jo]（唇を丸める）になっています。"
         }
       ],
-      "heard": "하려한",
+      "heard": "하료한",
       "acoustic": "하료한",
       "katakana": "ハリョハン",
       "acoustic_errors": [
@@ -181,7 +182,7 @@
           "hyp": "ㅏ",
           "ipa": "[wa]→[a]",
           "explanation_ja": "ㅘ が ㅏ として認識されました。",
-          "timestamp_s": 0.22
+          "timestamp_s": 0.24
         },
         {
           "tag": "vowel_jʌ_jo_confusion",
@@ -201,6 +202,14 @@
           "hyp": "ㅏ",
           "ipa": "[wa]→[a]",
           "explanation_ja": "ㅘ が ㅏ として認識されました。"
+        },
+        {
+          "tag": "vowel_jʌ_jo_confusion",
+          "label_ja": "ㅕ と ㅛ の混同",
+          "ref": "ㅕ",
+          "hyp": "ㅛ",
+          "ipa": "[jʌ]→[jo]",
+          "explanation_ja": "ㅕ（唇を丸めない [jʌ]）が ㅛ（唇を丸める [jo]）として認識されました。カタカナでは同じ文字になる組み合わせです。"
         }
       ]
     },
@@ -212,8 +221,8 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "toɕiɾɯɾɯ",
-      "acoustic_ipa": "toɕiɾuɾu",
+      "heard_ipa": "toɕiɾɯɭ",
+      "acoustic_ipa": "toɕiɾɯɭ",
       "acoustic_ipa_diff": [
         [
           "t",
@@ -242,21 +251,16 @@
         ],
         [
           "ɯ",
-          "u",
-          "sub"
-        ],
-        [
-          "ɭ",
-          "ɾ",
+          "ɯ",
           "match"
         ],
         [
-          "",
-          "u",
-          "ins"
+          "ɭ",
+          "ɭ",
+          "match"
         ]
       ],
-      "phones": "toɕiɾuɾu",
+      "phones": "toɕiɾɯɭ",
       "phones_diff": [
         [
           "t",
@@ -285,71 +289,21 @@
         ],
         [
           "ɯ",
-          "u",
-          "sub"
-        ],
-        [
-          "ɭ",
-          "ɾ",
+          "ɯ",
           "match"
         ],
         [
-          "",
-          "u",
-          "ins"
+          "ɭ",
+          "ɭ",
+          "match"
         ]
       ],
-      "phone_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ɯ",
-          "hyp": "u",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "[ɯ]（唇を横に引く）が [u]（唇を丸める）になっています。"
-        },
-        {
-          "tag": "vowel_epenthesis",
-          "label_ja": "母音の挿入",
-          "ref": "",
-          "hyp": "u",
-          "ipa": "∅→[u]",
-          "explanation_ja": "本来ない母音 [u] が入っています。パッチムの後に母音を足さずに止めます。"
-        }
-      ],
-      "heard": "도시르르",
-      "acoustic": "도시루루",
+      "phone_errors": [],
+      "heard": "도시를",
+      "acoustic": "도시를",
       "katakana": "トシルル",
-      "acoustic_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ㅡ",
-          "hyp": "ㅜ",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "ㅡ（唇を横に引く [ɯ]）が ㅜ（唇を丸める [u]）として認識されました。カタカナでは同じ文字になる組み合わせです。",
-          "timestamp_s": 1.04
-        },
-        {
-          "tag": "vowel_epenthesis",
-          "label_ja": "母音の挿入",
-          "ref": "",
-          "hyp": "ㅜ",
-          "ipa": "∅→[u]",
-          "explanation_ja": "本来ない母音 ㅜ が認識されました。パッチムの後に母音を足さず、口の形だけで音を止めます。",
-          "timestamp_s": 1.14
-        }
-      ],
-      "heard_errors": [
-        {
-          "tag": "vowel_epenthesis",
-          "label_ja": "母音の挿入",
-          "ref": "",
-          "hyp": "ㅡ",
-          "ipa": "∅→[ɯ]",
-          "explanation_ja": "本来ない母音 ㅡ が認識されました。パッチムの後に母音を足さず、口の形だけで音を止めます。"
-        }
-      ]
+      "acoustic_errors": [],
+      "heard_errors": []
     },
     {
       "index": 2,
@@ -359,8 +313,8 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "kɯɾimio",
-      "acoustic_ipa": "kuɾimjo",
+      "heard_ipa": "kɯɾimjʌ",
+      "acoustic_ipa": "kɯɾimjʌ",
       "acoustic_ipa_diff": [
         [
           "k",
@@ -369,8 +323,8 @@
         ],
         [
           "ɯ",
-          "u",
-          "sub"
+          "ɯ",
+          "match"
         ],
         [
           "ɾ",
@@ -389,11 +343,11 @@
         ],
         [
           "jʌ",
-          "jo",
-          "sub"
+          "jʌ",
+          "match"
         ]
       ],
-      "phones": "kuɾimjo",
+      "phones": "kɯɾimjʌ",
       "phones_diff": [
         [
           "k",
@@ -402,8 +356,8 @@
         ],
         [
           "ɯ",
-          "u",
-          "sub"
+          "ɯ",
+          "match"
         ],
         [
           "ɾ",
@@ -422,69 +376,16 @@
         ],
         [
           "jʌ",
-          "jo",
-          "sub"
+          "jʌ",
+          "match"
         ]
       ],
-      "phone_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ɯ",
-          "hyp": "u",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "[ɯ]（唇を横に引く）が [u]（唇を丸める）になっています。"
-        },
-        {
-          "tag": "vowel_jʌ_jo_confusion",
-          "label_ja": "ㅕ と ㅛ の混同",
-          "ref": "jʌ",
-          "hyp": "jo",
-          "ipa": "[jʌ]→[jo]",
-          "explanation_ja": "[jʌ]（唇を丸めない）が [jo]（唇を丸める）になっています。"
-        }
-      ],
-      "heard": "그리미오",
-      "acoustic": "구리묘",
+      "phone_errors": [],
+      "heard": "그리며",
+      "acoustic": "그리며",
       "katakana": "クリミョ",
-      "acoustic_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ㅡ",
-          "hyp": "ㅜ",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "ㅡ（唇を横に引く [ɯ]）が ㅜ（唇を丸める [u]）として認識されました。カタカナでは同じ文字になる組み合わせです。",
-          "timestamp_s": 1.3
-        },
-        {
-          "tag": "vowel_jʌ_jo_confusion",
-          "label_ja": "ㅕ と ㅛ の混同",
-          "ref": "ㅕ",
-          "hyp": "ㅛ",
-          "ipa": "[jʌ]→[jo]",
-          "explanation_ja": "ㅕ（唇を丸めない [jʌ]）が ㅛ（唇を丸める [jo]）として認識されました。カタカナでは同じ文字になる組み合わせです。",
-          "timestamp_s": 1.52
-        }
-      ],
-      "heard_errors": [
-        {
-          "tag": "insertion",
-          "label_ja": "余分な音",
-          "ref": "",
-          "hyp": "ㅣ",
-          "ipa": "∅→[i]",
-          "explanation_ja": "本来ない音 ㅣ が認識されました。"
-        },
-        {
-          "tag": "substitution",
-          "label_ja": "別の音への置き換え",
-          "ref": "ㅕ",
-          "hyp": "ㅗ",
-          "ipa": "[jʌ]→[o]",
-          "explanation_ja": "ㅕ が ㅗ として認識されました。"
-        }
-      ]
+      "acoustic_errors": [],
+      "heard_errors": []
     },
     {
       "index": 3,
@@ -494,8 +395,8 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "tɕʰadʑɯawanne",
-      "acoustic_ipa": "tɕʰadʑɯawanne",
+      "heard_ipa": "tɕʰadʑihawanɛ",
+      "acoustic_ipa": "tɕʰadʑɯawane",
       "acoustic_ipa_diff": [
         [
           "tɕʰ",
@@ -529,8 +430,8 @@
         ],
         [
           "n",
-          "n",
-          "match"
+          "",
+          "del"
         ],
         [
           "n",
@@ -609,9 +510,9 @@
           "explanation_ja": "標準発音では [n] ですが、綴りどおりの [t] で発音されています。鼻音化（パッチム ㄱ・ㄷ・ㅂ が ㄴ・ㅁ の前で鼻音になる規則）が起きていません。ハングルの比較では綴りから同じ規則を当てはめ直すため、この誤りは見えません。"
         }
       ],
-      "heard": "차즈 아왓네",
-      "acoustic": "차즈아왔네",
-      "katakana": "チャジュアワンネ",
+      "heard": "차지하와 내",
+      "acoustic": "차즈아와네",
+      "katakana": "チャジュアワネ",
       "acoustic_errors": [
         {
           "tag": "vowel_epenthesis",
@@ -621,16 +522,48 @@
           "ipa": "∅→[ɯ]",
           "explanation_ja": "本来ない母音 ㅡ が認識されました。パッチムの後に母音を足さず、口の形だけで音を止めます。",
           "timestamp_s": 1.84
+        },
+        {
+          "tag": "coda_deletion",
+          "label_ja": "パッチムの脱落",
+          "ref": "ㄴ",
+          "hyp": "",
+          "ipa": "[n]→∅",
+          "explanation_ja": "パッチム ㄴ が認識されませんでした。"
         }
       ],
       "heard_errors": [
         {
-          "tag": "vowel_epenthesis",
-          "label_ja": "母音の挿入",
+          "tag": "insertion",
+          "label_ja": "余分な音",
           "ref": "",
-          "hyp": "ㅡ",
-          "ipa": "∅→[ɯ]",
-          "explanation_ja": "本来ない母音 ㅡ が認識されました。パッチムの後に母音を足さず、口の形だけで音を止めます。"
+          "hyp": "ㅣ",
+          "ipa": "∅→[i]",
+          "explanation_ja": "本来ない音 ㅣ が認識されました。"
+        },
+        {
+          "tag": "insertion",
+          "label_ja": "余分な音",
+          "ref": "",
+          "hyp": "ㅎ",
+          "ipa": "∅→[h]",
+          "explanation_ja": "本来ない音 ㅎ が認識されました。"
+        },
+        {
+          "tag": "coda_deletion",
+          "label_ja": "パッチムの脱落",
+          "ref": "ㄴ",
+          "hyp": "",
+          "ipa": "[n]→∅",
+          "explanation_ja": "パッチム ㄴ が認識されませんでした。"
+        },
+        {
+          "tag": "substitution",
+          "label_ja": "別の音への置き換え",
+          "ref": "ㅔ",
+          "hyp": "ㅐ",
+          "ipa": "[e]→[ɛ]",
+          "explanation_ja": "ㅔ が ㅐ として認識されました。"
         }
       ]
     },
@@ -642,8 +575,8 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "ku",
-      "acoustic_ipa": "ku",
+      "heard_ipa": "kɯ",
+      "acoustic_ipa": "kɯ",
       "acoustic_ipa_diff": [
         [
           "k",
@@ -652,11 +585,11 @@
         ],
         [
           "ɯ",
-          "u",
-          "sub"
+          "ɯ",
+          "match"
         ]
       ],
-      "phones": "ku",
+      "phones": "kɯ",
       "phones_diff": [
         [
           "k",
@@ -665,44 +598,16 @@
         ],
         [
           "ɯ",
-          "u",
-          "sub"
+          "ɯ",
+          "match"
         ]
       ],
-      "phone_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ɯ",
-          "hyp": "u",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "[ɯ]（唇を横に引く）が [u]（唇を丸める）になっています。"
-        }
-      ],
-      "heard": "구",
-      "acoustic": "구",
+      "phone_errors": [],
+      "heard": "그",
+      "acoustic": "그",
       "katakana": "ク",
-      "acoustic_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ㅡ",
-          "hyp": "ㅜ",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "ㅡ（唇を横に引く [ɯ]）が ㅜ（唇を丸める [u]）として認識されました。カタカナでは同じ文字になる組み合わせです。",
-          "timestamp_s": 2.78
-        }
-      ],
-      "heard_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ㅡ",
-          "hyp": "ㅜ",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "ㅡ（唇を横に引く [ɯ]）が ㅜ（唇を丸める [u]）として認識されました。カタカナでは同じ文字になる組み合わせです。"
-        }
-      ]
+      "acoustic_errors": [],
+      "heard_errors": []
     },
     {
       "index": 5,
@@ -712,7 +617,7 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "ɡosun",
+      "heard_ipa": "ɡosɯn",
       "acoustic_ipa": "kosun",
       "acoustic_ipa_diff": [
         [
@@ -741,7 +646,7 @@
           "match"
         ]
       ],
-      "phones": "kosun",
+      "phones": "kodun",
       "phones_diff": [
         [
           "k",
@@ -755,8 +660,8 @@
         ],
         [
           "s",
-          "s",
-          "match"
+          "d",
+          "sub"
         ],
         [
           "ɯ",
@@ -771,6 +676,14 @@
       ],
       "phone_errors": [
         {
+          "tag": "rule_liaison_missed",
+          "label_ja": "連音の不適用",
+          "ref": "s",
+          "hyp": "t",
+          "ipa": "[s]→[t]",
+          "explanation_ja": "標準発音では [s] ですが、綴りどおりの [t] で発音されています。連音（パッチムが次の母音に移って発音される規則）が起きていません。ハングルの比較では綴りから同じ規則を当てはめ直すため、この誤りは見えません。"
+        },
+        {
           "tag": "vowel_ɯ_u_confusion",
           "label_ja": "ㅡ と ㅜ の混同",
           "ref": "ɯ",
@@ -779,7 +692,7 @@
           "explanation_ja": "[ɯ]（唇を横に引く）が [u]（唇を丸める）になっています。"
         }
       ],
-      "heard": "고순",
+      "heard": "곳은",
       "acoustic": "고순",
       "katakana": "コスン",
       "acoustic_errors": [
@@ -790,19 +703,10 @@
           "hyp": "ㅜ",
           "ipa": "[ɯ]→[u]",
           "explanation_ja": "ㅡ（唇を横に引く [ɯ]）が ㅜ（唇を丸める [u]）として認識されました。カタカナでは同じ文字になる組み合わせです。",
-          "timestamp_s": 3.1
+          "timestamp_s": 2.68
         }
       ],
-      "heard_errors": [
-        {
-          "tag": "vowel_ɯ_u_confusion",
-          "label_ja": "ㅡ と ㅜ の混同",
-          "ref": "ㅡ",
-          "hyp": "ㅜ",
-          "ipa": "[ɯ]→[u]",
-          "explanation_ja": "ㅡ（唇を横に引く [ɯ]）が ㅜ（唇を丸める [u]）として認識されました。カタカナでは同じ文字になる組み合わせです。"
-        }
-      ]
+      "heard_errors": []
     },
     {
       "index": 6,
@@ -928,7 +832,7 @@
           "hyp": "ㅜ",
           "ipa": "∅→[u]",
           "explanation_ja": "本来ない母音 ㅜ が認識されました。パッチムの後に母音を足さず、口の形だけで音を止めます。",
-          "timestamp_s": 3.32
+          "timestamp_s": 3.02
         },
         {
           "tag": "laryngeal_confusion",
@@ -937,7 +841,7 @@
           "hyp": "ㄱ",
           "ipa": "[k͈]→[ɡ]",
           "explanation_ja": "ㄲ（濃音：喉を締めて息を出さない音）が ㄱ（平音）として認識されました。日本語の清音・濁音の区別では捉えられない違いです。",
-          "timestamp_s": 3.58
+          "timestamp_s": 3.16
         }
       ],
       "heard_errors": [
@@ -967,8 +871,8 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "homhan",
-      "acoustic_ipa": "homuhan",
+      "heard_ipa": "homaŋ",
+      "acoustic_ipa": "homaŋ",
       "acoustic_ipa_diff": [
         [
           "h",
@@ -986,14 +890,9 @@
           "match"
         ],
         [
+          "h",
           "",
-          "u",
-          "ins"
-        ],
-        [
-          "h",
-          "h",
-          "match"
+          "del"
         ],
         [
           "a",
@@ -1002,11 +901,11 @@
         ],
         [
           "n",
-          "n",
-          "match"
+          "ŋ",
+          "sub"
         ]
       ],
-      "phones": "homuhan",
+      "phones": "homaŋ",
       "phones_diff": [
         [
           "h",
@@ -1024,14 +923,9 @@
           "match"
         ],
         [
+          "h",
           "",
-          "u",
-          "ins"
-        ],
-        [
-          "h",
-          "h",
-          "match"
+          "del"
         ],
         [
           "a",
@@ -1040,8 +934,8 @@
         ],
         [
           "n",
-          "n",
-          "match"
+          "ŋ",
+          "sub"
         ]
       ],
       "phone_errors": [
@@ -1054,17 +948,25 @@
           "explanation_ja": "[ʌ]（唇を丸めずに口を縦に開ける）が [o]（唇を丸める）になっています。"
         },
         {
-          "tag": "vowel_epenthesis",
-          "label_ja": "母音の挿入",
-          "ref": "",
-          "hyp": "u",
-          "ipa": "∅→[u]",
-          "explanation_ja": "本来ない母音 [u] が入っています。パッチムの後に母音を足さずに止めます。"
+          "tag": "deletion",
+          "label_ja": "音の脱落",
+          "ref": "h",
+          "hyp": "",
+          "ipa": "[h]→∅",
+          "explanation_ja": "[h] が発音されていません。"
+        },
+        {
+          "tag": "nasal_coda_confusion",
+          "label_ja": "鼻音パッチム ㄴ・ㅁ・ㅇ の混同",
+          "ref": "n",
+          "hyp": "ŋ",
+          "ipa": "[n]→[ŋ]",
+          "explanation_ja": "パッチムの [n]（舌先で閉じる）が [ŋ]（舌の奥で閉じる）になっています。"
         }
       ],
-      "heard": "홈한",
-      "acoustic": "호무한",
-      "katakana": "ホムハン",
+      "heard": "호망",
+      "acoustic": "호망",
+      "katakana": "ホマン",
       "acoustic_errors": [
         {
           "tag": "vowel_ʌ_o_confusion",
@@ -1073,16 +975,24 @@
           "hyp": "ㅗ",
           "ipa": "[ʌ]→[o]",
           "explanation_ja": "ㅓ（唇を丸めずに口を縦に開ける [ʌ]）が ㅗ（唇を丸める [o]）として認識されました。カタカナでは同じ文字になる組み合わせです。",
-          "timestamp_s": 3.9
+          "timestamp_s": 3.54
         },
         {
-          "tag": "vowel_epenthesis",
-          "label_ja": "母音の挿入",
-          "ref": "",
-          "hyp": "ㅜ",
-          "ipa": "∅→[u]",
-          "explanation_ja": "本来ない母音 ㅜ が認識されました。パッチムの後に母音を足さず、口の形だけで音を止めます。",
-          "timestamp_s": 4.04
+          "tag": "deletion",
+          "label_ja": "音の脱落",
+          "ref": "ㅎ",
+          "hyp": "",
+          "ipa": "[h]→∅",
+          "explanation_ja": "ㅎ が認識されませんでした。"
+        },
+        {
+          "tag": "nasal_coda_confusion",
+          "label_ja": "鼻音パッチム ㄴ・ㅁ・ㅇ の混同",
+          "ref": "ㄴ",
+          "hyp": "ㅇ",
+          "ipa": "[n]→[ŋ]",
+          "explanation_ja": "パッチム ㄴ（舌先で閉じる）が ㅇ（舌の奥で閉じる）として認識されました。日本語の「ん」ではどちらも同じ音になります。",
+          "timestamp_s": 3.66
         }
       ],
       "heard_errors": [
@@ -1093,6 +1003,22 @@
           "hyp": "ㅗ",
           "ipa": "[ʌ]→[o]",
           "explanation_ja": "ㅓ（唇を丸めずに口を縦に開ける [ʌ]）が ㅗ（唇を丸める [o]）として認識されました。カタカナでは同じ文字になる組み合わせです。"
+        },
+        {
+          "tag": "deletion",
+          "label_ja": "音の脱落",
+          "ref": "ㅎ",
+          "hyp": "",
+          "ipa": "[h]→∅",
+          "explanation_ja": "ㅎ が認識されませんでした。"
+        },
+        {
+          "tag": "nasal_coda_confusion",
+          "label_ja": "鼻音パッチム ㄴ・ㅁ・ㅇ の混同",
+          "ref": "ㄴ",
+          "hyp": "ㅇ",
+          "ipa": "[n]→[ŋ]",
+          "explanation_ja": "パッチム ㄴ（舌先で閉じる）が ㅇ（舌の奥で閉じる）として認識されました。日本語の「ん」ではどちらも同じ音になります。"
         }
       ]
     },
@@ -1104,8 +1030,8 @@
       "linked_next": false,
       "linked_prev": false,
       "linked_surface": "",
-      "heard_ipa": "ɡuk̚",
-      "acoustic_ipa": "kot̚",
+      "heard_ipa": "ɡo",
+      "acoustic_ipa": "kok̚",
       "acoustic_ipa_diff": [
         [
           "k",
@@ -1119,11 +1045,11 @@
         ],
         [
           "t̚",
-          "t̚",
-          "match"
+          "k̚",
+          "sub"
         ]
       ],
-      "phones": "kot̚",
+      "phones": "kok̚",
       "phones_diff": [
         [
           "k",
@@ -1137,31 +1063,42 @@
         ],
         [
           "t̚",
-          "t̚",
-          "match"
+          "k̚",
+          "sub"
         ]
       ],
-      "phone_errors": [],
-      "heard": "국",
-      "acoustic": "곳",
-      "katakana": "コッ",
-      "acoustic_errors": [],
-      "heard_errors": [
+      "phone_errors": [
         {
-          "tag": "substitution",
-          "label_ja": "別の音への置き換え",
-          "ref": "ㅗ",
-          "hyp": "ㅜ",
-          "ipa": "[o]→[u]",
-          "explanation_ja": "ㅗ が ㅜ として認識されました。"
-        },
+          "tag": "stop_coda_confusion",
+          "label_ja": "閉鎖音パッチム ㄱ・ㄷ・ㅂ の混同",
+          "ref": "t",
+          "hyp": "k",
+          "ipa": "[t]→[k]",
+          "explanation_ja": "パッチムの [t]（舌先で閉じる）が [k]（舌の奥で閉じる）になっています。"
+        }
+      ],
+      "heard": "고",
+      "acoustic": "곡",
+      "katakana": "コク",
+      "acoustic_errors": [
         {
           "tag": "stop_coda_confusion",
           "label_ja": "閉鎖音パッチム ㄱ・ㄷ・ㅂ の混同",
           "ref": "ㄷ",
           "hyp": "ㄱ",
           "ipa": "[t̚]→[k̚]",
-          "explanation_ja": "パッチム ㄷ（舌先で閉じる）が ㄱ（舌の奥で閉じる）として認識されました。促音「っ」のように次の音に合わせず、閉じる位置を保ちます。"
+          "explanation_ja": "パッチム ㄷ（舌先で閉じる）が ㄱ（舌の奥で閉じる）として認識されました。促音「っ」のように次の音に合わせず、閉じる位置を保ちます。",
+          "timestamp_s": 3.88
+        }
+      ],
+      "heard_errors": [
+        {
+          "tag": "coda_deletion",
+          "label_ja": "パッチムの脱落",
+          "ref": "ㄷ",
+          "hyp": "",
+          "ipa": "[t̚]→∅",
+          "explanation_ja": "パッチム ㄷ が認識されませんでした。"
         }
       ]
     }

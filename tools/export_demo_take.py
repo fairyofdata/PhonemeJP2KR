@@ -103,6 +103,7 @@ def build(record: dict) -> dict:
                    # admin text input: the TTS script and voice the audio came from
                    "input": a.get("admin_input") or "recording",
                    "screenshots": ["docs/assets/demo_phoneme_diff.png",
+                                   "docs/assets/demo_mouth.png",
                                    "docs/assets/demo_channels.png"]
                                   + (["docs/assets/demo_coaching.png"] if a.get("llm") else [])},
         "versions": {

@@ -10,10 +10,11 @@ not the LLM's: src/kana.py derives it from the alignment by rule.)
 
 import json
 
+import httpx
 from google import genai
 from google.genai import types
 
-from .config import GEMINI_MODELS, get_gemini_api_key
+from .config import GEMINI_MODELS, OPENAI_MODELS, get_gemini_api_key, get_openai_api_key
 from .labels import tag_label
 
 _FEEDBACK_PROMPT = """あなたは日本語母語話者の母語干渉（L1 Interference）を深く理解している韓国語発音矯正の専門家です。
@@ -75,12 +76,21 @@ def _get_client() -> genai.Client:
             "Gemini APIキーが見つかりません。環境変数 GEMINI_API_KEY を設定するか、"
             ".streamlit/secrets.toml に GEMINI_API_KEY を追加してください。"
         )
-    return genai.Client(api_key=api_key)
+    # without a timeout a model that accepts the request but never answers
+    # leaves the result view spinning for good (seen 2026-11-19)
+    return genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=_TIMEOUT_MS))
 
 
-# "try another model": overloaded (503), quota or free-tier limit (429),
-# not available to this key (403/404)
-_FALLBACK_CODES = (403, 404, 429, 503)
+_TIMEOUT_MS = 60_000   # per model; the fallback then tries the next one
+
+# "try another model": overloaded (503), out of time (504), quota or
+# free-tier limit (429), not available to this key (403/404)
+_FALLBACK_CODES = (403, 404, 429, 503, 504)
+
+
+def _timed_out(e: Exception) -> bool:
+    """A client-side timeout (httpx raises it without an HTTP status)."""
+    return "timeout" in type(e).__name__.lower()
 
 
 def _generate(client, contents, config):
@@ -94,7 +104,7 @@ def _generate(client, contents, config):
             return client.models.generate_content(model=model, contents=contents,
                                                   config=config), model
         except Exception as e:
-            if getattr(e, "code", None) not in _FALLBACK_CODES:
+            if getattr(e, "code", None) not in _FALLBACK_CODES and not _timed_out(e):
                 raise
             last = e
     raise last
@@ -115,22 +125,58 @@ def generate_feedback(target: str, target_surface: str, target_ipa: str,
         error_tags=json.dumps(_named(error_tags), ensure_ascii=False),
         phone_tags=json.dumps(_named(phone_tags), ensure_ascii=False) if phone_tags else "なし",
     )
-    client = _get_client()
     try:
-        response, model = _generate(client, prompt, types.GenerateContentConfig(
-            temperature=0.2,
-            response_mime_type="application/json",
-        ))
-        return {**json.loads(response.text), "model": model}
+        text, model = _complete(prompt, json_mode=True)
+        return {**json.loads(text), "model": model}
     except Exception as e:
-        raise GeminiUnavailableError(f"Gemini API呼び出しに失敗しました: {e}") from e
+        raise GeminiUnavailableError(f"コーチングの生成に失敗しました: {e}") from e
 
 
 def translate_jp_to_kr(jp_text: str) -> str:
-    client = _get_client()
     try:
-        response, _ = _generate(client, _TRANSLATE_PROMPT.format(jp_text=jp_text),
-                                types.GenerateContentConfig(temperature=0.2))
-        return response.text.strip()
+        text, _ = _complete(_TRANSLATE_PROMPT.format(jp_text=jp_text), json_mode=False)
+        return text.strip()
     except Exception as e:
         raise GeminiUnavailableError(f"翻訳に失敗しました: {e}") from e
+
+
+def _complete(prompt: str, json_mode: bool) -> tuple:
+    """(text, model id): Gemini first; OpenAI when every Gemini model fails
+    and an OpenAI key is set. Without either key, the Gemini error stands."""
+    try:
+        config = types.GenerateContentConfig(
+            temperature=0.2, response_mime_type="application/json" if json_mode else None)
+        response, model = _generate(_get_client(), prompt, config)
+        return response.text, model
+    except Exception as gemini_error:
+        key = get_openai_api_key()
+        if not key:
+            raise
+        try:
+            return _openai_generate(key, prompt, json_mode)
+        except Exception as e:
+            raise RuntimeError(f"Gemini: {gemini_error} / OpenAI: {e}") from e
+
+
+def _openai_generate(key: str, prompt: str, json_mode: bool, post=httpx.post) -> tuple:
+    """Chat Completions on the first model in OPENAI_MODELS that answers.
+    Plain HTTP (httpx ships with google-genai), so no extra dependency."""
+    last = None
+    for model in OPENAI_MODELS:
+        body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        try:
+            r = post("https://api.openai.com/v1/chat/completions", json=body,
+                     headers={"Authorization": f"Bearer {key}"}, timeout=_TIMEOUT_MS / 1000)
+        except Exception as e:
+            if not _timed_out(e):
+                raise
+            last = e
+            continue
+        if r.status_code == 200:
+            return r.json()["choices"][0]["message"]["content"], model
+        last = RuntimeError(f"{r.status_code} {r.text[:200]}")
+        if r.status_code not in _FALLBACK_CODES:
+            raise last
+    raise last

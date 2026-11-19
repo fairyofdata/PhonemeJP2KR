@@ -51,7 +51,8 @@ This system enforces a strict separation:
 | **Measurement** | Rule-based G2P (표준발음법) + jamo alignment | Deterministic, unit-tested, reproducible |
 | **Perception probe** | Whisper (strong internal LM) vs Wav2Vec2-CTC (no LM) | The *gap* between the two separates intelligibility from acoustics |
 | **Phone channel** | Multilingual phoneme recognizer (IPA) or given IPA, compared without the G2P | Names skipped phonological rules the Hangul channels cannot see — experimental |
-| **Interpretation** | Gemini Flash (newest model that answers, from a fallback list), fed structured evidence (error tags, IPA, score) | Used only for pedagogy: coaching text |
+| **Visualization** | Mouth-shape figures (CHIMERA) for the phone the model heard vs the target, with fixed instructions | Claims nothing about the learner's mouth; no vowel instructions without evidence (Exp 8) |
+| **Interpretation** | Gemini Flash (newest model that answers, from a fallback list; OpenAI if all fail), fed structured evidence (error tags, IPA, score) | Used only for pedagogy: coaching text |
 
 The same audio always yields the same score. If the LLM is unavailable, the full quantitative analysis still renders.
 
@@ -72,7 +73,9 @@ flowchart TD
     P --> I["IPA comparison without the G2P<br/>names skipped rules (rule_*_missed)"]
     I --> W
     S --> L["Gemini Flash<br/>interprets structured evidence only"]
-    L --> U["UI: score vs Exp 6 reference band · waveform error markers<br/>jamo diff · three channels word by word · coaching"]
+    S --> M["Mouth-shape contrast (display)<br/>heard phone vs target phone<br/>CHIMERA figures + fixed instructions"]
+    M --> U
+    L --> U["UI: score vs Exp 6 reference band · waveform error markers<br/>jamo diff · mouth shapes · three channels word by word · coaching"]
     S --> U
     W --> U
 ```
@@ -154,7 +157,7 @@ The bibliography with abstracts is in [`docs/REFERENCES.md`](docs/REFERENCES.md)
 
 ## Empirical Validation
 
-Six reproducible experiments have been run (1, 2, 3, 4, 6, 6b). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
+Seven reproducible experiments have been run (1, 2, 3, 4, 6, 6b, 8). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
 
 | # | Question | Result |
 |---|---|---|
@@ -164,6 +167,7 @@ Six reproducible experiments have been run (1, 2, 3, 4, 6, 6b). Experiment 5, a 
 | 4 | Does the score track error *severity*? (graded 0–3 injection) | **Spearman ρ = −0.702** [95% CI −0.928, −0.325]; mean score strictly decreasing by severity (91.8→74.8), 87% monotonic steps. The scoring half runs in CI on fixed ASR outputs; TTS and ASR do not. A 2026-10 re-run with re-synthesized audio gave ρ = −0.599 [−0.871, −0.175] — both are kept (see [EVALUATION](docs/EVALUATION.md)). |
 | 6 | Does the score carry signal on **real Japanese-accented speech**? (615 clips, 198 speakers, AI-Hub L2 corpus) | **Yes, ordinally** — AUC 0.818 separating 상/하 speech-level ratings, ρ = 0.473 vs human ratings; detects transcriber-noted reading deviations at AUC 0.717. Also measures the ASR noise floor (mean 79.6 on faithful readings): absolute scores are not calibrated until the acoustic model is accent-tuned. |
 | 6b | Does it beat the classic **GOP baseline** (Witt & Young, 2000)? | **Yes, on every axis** — same 615 clips, same acoustic model, CTC likelihood-ratio GOP: 상/하 AUC 0.818 vs 0.606, ρ vs human ratings 0.473 vs 0.153, deviation detection 0.717 vs 0.635. Independent real-data support for scoring text-level similarity over raw model confidences. |
+| 8 | Can a vowel's F1/F2 against one reference (TTS) voice ground an instruction like "lower the jaw"? | **No** — two native voices already differ by a median 17 % per vowel (log ratio 0.16); even a 0.40 threshold flags 15.5 % of native vowels. Pooled over 26 sentences, native differences (up to 0.20 in F1) match the Japanese-style ㅓ shift (−0.15 to −0.23). No vowel instructions; the measurement is an admin-only research view (decision 18). |
 
 ![ROC: jamo-alignment score vs CTC-GOP baseline](docs/assets/exp6_roc.png)
 
@@ -171,7 +175,7 @@ The recruited-rater correlation study with pronunciation-specific ratings (Exper
 
 ## Installation
 
-**Windows, in one step:** clone the repository and double-click `run_app.bat`. It creates `.venv`, installs the requirements on the first run (about 2 GB, torch included), and starts the app; later runs start in seconds. `run_app.bat --update` reinstalls the requirements after a `git pull`.
+**Windows, in one step:** clone the repository and double-click `run_app.bat`. It creates `.venv`, installs the requirements on the first run (about 2 GB, torch included), and starts the app; later runs start in seconds. `run_app.bat --update` reinstalls the requirements after a `git pull`. If 「お手本を聞く」 plays nothing, edge-tts is older than 7.3.1 (7.2.8 and older are refused with HTTP 403); the same command updates it. If Windows Smart App Control blocks kiwipiepy's DLL (`_kiwipiepy.pyd`), the G2P runs without its morphology rules and some standard pronunciations change (맛없다 → [마섭따]); `python -m pytest tests/ -q` passing in full is the check.
 
 Manual setup, or on macOS / Linux:
 
@@ -191,7 +195,7 @@ $env:GEMINI_API_KEY = "your-key"
 export GEMINI_API_KEY="your-key"
 ```
 
-Alternatively put `GEMINI_API_KEY=your-key` in a `.env` file at the project root (gitignored), or `GEMINI_API_KEY = "your-key"` in `.streamlit/secrets.toml`. Resolution order: environment variable → `.env` → Streamlit secrets. Without a key, scoring and the phoneme analysis still work; only the coaching text and JP→KR translation are unavailable.
+Alternatively put `GEMINI_API_KEY=your-key` in a `.env` file at the project root (gitignored), or `GEMINI_API_KEY = "your-key"` in `.streamlit/secrets.toml`. Resolution order: environment variable → `.env` → Streamlit secrets. Without a key, scoring and the phoneme analysis still work; only the coaching text and JP→KR translation are unavailable. With `OPENAI_API_KEY` set the same way (environment variable or `.env`), coaching and translation fall back to OpenAI when every Gemini model is overloaded or times out (model order: `OPENAI_MODELS`).
 
 ## Usage
 
@@ -205,7 +209,7 @@ streamlit run app.py
 4. Read the result: the reference band and score with the change since your last attempt at the same sentence; a waveform player whose red markers (Wav2Vec2-CTC timestamps) replay each detected error; then tabs for the syllable-grouped jamo diff with named errors, mouth-shape figures for what the model heard vs the target (「口の形」), the three channels aligned word by word (pick a flagged word to see its three readings, its katakana and a Japanese explanation of each tag), and the LLM coaching.
 5. The 学習記録 tab charts your scores, aggregates recurring errors into a weak-point profile, and reopens any past attempt in the result view — with its recording, kept for the 50 most recent attempts.
 
-A Japanese voice reading *화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳* the way Japanese learners typically do — the Nanami TTS voice speaks a kana script (はりょはん どしるる ぐりみょ ちゃずあわっね …), fed in through the admin text input (shown only when `PHONEME_ADMIN=1` is set, in the environment or `.env`) together with the Hangul and IPA transcripts of that reading. The sentence has 22 syllables carrying liaison and nasalisation (찾아왔네 → [차자완네]), tensification (춥고도 → [춥꼬도]) and coda neutralisation (곳 → [곧]).
+*화려한 도시를 그리며 찾아왔네 그 곳은 춥고도 험한 곳* read with errors common among Japanese learners. The audio comes from the admin text input (shown only when `PHONEME_ADMIN=1` is set, in the environment or `.env`): the Korean TTS voice SunHi reads the erroneous reading (하료한 도시를 그리며 차즈아와네 그 고순 추부고도 호망 곡), given together with the Hangul and IPA transcripts of that reading. A Japanese voice (Nanami) reading a kana script is the other option, but kana cannot carry ㅡ, ㅕ or a ㄹ coda, so even the words read correctly would come out wrong. The sentence has 22 syllables carrying liaison and nasalisation (찾아왔네 → [차자완네]), tensification (춥고도 → [춥꼬도]) and coda neutralisation (곳 → [곧]), and the reading is built to show as many of the app's error types as one sentence allows, each once: ten in the acoustic channel (a vowel after the coda, a dropped coda, ㅓ/ㅗ, ㅕ/ㅛ and ㅡ/ㅜ confusion, lenis/aspirated/tense confusion, nasal coda ㄴ→ㅇ, stop coda ㄷ→ㄱ, a substituted sound, a dropped sound), plus three skipped rules in the IPA channel (nasalisation, tensification, liaison). 도시를, 그리며 and 그 are read correctly and show no error. 험한 → [호망] models 「ん」 taking the place of the following 「ご」 ([ŋ]); 곳 → [곡] models a final 「っ」 (a glottal stop) heard as a ㄱ coda. Only ㅢ and lateralisation, aspiration and palatalisation are missing — the sentence has none of them.
 
 ![Score, waveform markers and the jamo diff](docs/assets/demo_phoneme_diff.png)
 
@@ -213,19 +217,23 @@ A Japanese voice reading *화려한 도시를 그리며 찾아왔네 그 곳은 
 
 ![ASR channel comparison](docs/assets/demo_channels.png)
 
-*The same take in four rows — the target, what Whisper heard, the acoustic reading the score is computed from (katakana beneath) and the IPA channel — then word by word in Hangul and IPA, differing phones in red. The selected word shows why the IPA channel exists: the reading 차즈아왔네 is re-derived by the G2P into [차즈아완네], so the Hangul channel sees only the inserted vowel; compared as phones, [tɕʰadʑɯawat̚ne] also shows that nasalization was skipped ([n]→[t]). Elsewhere the take carries the textbook Japanese-L1 set (ㅡ→ㅜ, ㅕ→ㅛ, a vowel after the coda, ㅓ→ㅗ), and in five flagged words the katakana of target and reading are identical.*
+*The same take in four rows — the target, what Whisper heard, the acoustic reading the score is computed from (katakana beneath) and the IPA channel — then word by word in Hangul and IPA, differing phones in red. The selected word shows why the IPA channel exists: compared in Hangul, 차즈아와네 is only an inserted vowel (ㅡ after ㅈ) and a dropped ㄴ coda; compared as phones, [tɕʰadʑɯawat̚ne] shows that the coda did not vanish but stayed as the spelled [t̚] — nasalisation was skipped ([n]→[t]). Katakana cannot tell ㅓ/ㅗ, ㅡ/ㅜ or the ㄴ/ㅇ codas apart, so 곳은 read as [고순] is コスン for target and reading alike; Whisper, for its part, corrects the same word back to 곳은 from context.*
 
 **Mouth shapes (the 「口の形」 tab).** For each error a picture can show, two midsagittal figures sit side by side: the typical articulation of the sound the acoustic channel heard, and that of the target. The left figure is not a measurement of the learner's tongue — it is the textbook shape of the category the model picked, and the page says so. The figures are stills of [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth)'s (MIT) articulatory model at its own calibrated targets ([`tools/capture_articulation.mjs`](tools/capture_articulation.mjs)); the instructions are a fixed table per phone pair ([`src/articulation.py`](src/articulation.py)). Lenis/aspirated/tense contrasts live in the glottis and the breath, not the mouth, so they get the instruction without figures. Vowel F1/F2 can also be measured against the same sentence read by the reference (TTS) voice ([`src/formants.py`](src/formants.py)), but two native voices already differ by a median 16 % per vowel (Experiment 8), so that chart gives no directions and stays an admin-only research view (decision 18). None of this touches the score.
+
+![Mouth-shape contrasts](docs/assets/demo_mouth.png)
+
+*One card per error type, in sentence order (up to eight): the shape of the sound the model heard on the left, the target on the right. A dropped coda gets the target figure only; lenis/aspirated/tense confusion gets the instruction without figures.*
 
 This take is also exported as data — [`docs/assets/demo_take.json`](docs/assets/demo_take.json), schema in [`docs/DEMO_TAKE.md`](docs/DEMO_TAKE.md) — generated from the stored record by `tools/export_demo_take.py` with no model or API call, and checked against it.
 
 ![Coaching](docs/assets/demo_coaching.png)
 
-*The LLM only interprets that evidence — it names the error in Japanese and says what to do with the mouth, and never recomputes the score.*
+*The LLM only interprets that evidence — it names the error in Japanese and says what to do with the mouth, and never recomputes the score. Coaching tries Gemini first and, when every Gemini model is overloaded or times out, falls back to OpenAI if a key is set in `.env`; this one was written that way by gpt-6.2-sol.*
 
 ## Testing
 
-The linguistic core is fully unit-tested: 60+ surface-form conversions verified against Standard Korean pronunciation — including morphology-conditioned rules and regression guards for boundary false-positives — plus IPA mapping, alignment ops, CTC timestamp threading, statistics helpers, and every L1 error tag. Around the core: the reference bands read from the Exp 6 results, API-key resolution (env var → `.env` → secrets), history persistence with clip pruning, edge-noise rules (including the cases that must *not* be stripped), CTC forced alignment for the admin input, the IPA channel (all six skipped-rule tags, notation normalization, display allophony), the word-level alignment of the unspaced acoustic output and the katakana table (including the contrasts it must merge), and the UI markup — syllable grouping and escaping of learner/ASR/LLM text.
+The linguistic core is fully unit-tested: 60+ surface-form conversions verified against Standard Korean pronunciation — including morphology-conditioned rules and regression guards for boundary false-positives — plus IPA mapping, alignment ops, CTC timestamp threading, statistics helpers, and every L1 error tag. Around the core: the reference bands read from the Exp 6 results, API-key resolution (env var → `.env` → secrets), history persistence with clip pruning, edge-noise rules (including the cases that must *not* be stripped), CTC forced alignment for the admin input, the IPA channel (all six skipped-rule tags, notation normalization, display allophony), the word-level alignment of the unspaced acoustic output and the katakana table (including the contrasts it must merge), the mouth-shape contrasts (figures and instructions per error type, card selection), formant measurement checked on synthetic vowels with speaker scaling, and the UI markup — syllable grouping and escaping of learner/ASR/LLM text.
 
 ```bash
 pip install -r requirements-dev.txt
