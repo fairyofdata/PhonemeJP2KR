@@ -149,15 +149,15 @@ class Dictionary:
                 return f.read()
         body = data.encode() if data is not None else None
         req = urllib.request.Request(url, data=body, headers={"User-Agent": USER_AGENT})
-        for attempt in range(4):
+        for attempt in range(8):
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:
                     text = r.read().decode("utf-8")
                 break
             except Exception:  # noqa: BLE001 — retry transient network errors
-                if attempt == 3:
+                if attempt == 7:
                     raise
-                time.sleep(5 * (attempt + 1))
+                time.sleep(min(120, 10 * 2 ** attempt))
         time.sleep(self.delay)
         self.fetched += 1
         with open(path, "w", encoding="utf-8") as f:
