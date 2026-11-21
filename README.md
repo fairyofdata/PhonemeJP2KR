@@ -1,4 +1,4 @@
-<!-- Source: README_kr.md (Korean is the source; English and Japanese are translations) · synced 2026-11-15 -->
+<!-- Source: README_kr.md (Korean is the source; English and Japanese are translations) · synced 2026-11-21 -->
 
 # PhonemeJP2KR — phoneme-level Korean pronunciation coaching for Japanese native speakers 🧑‍🏫
 
@@ -112,6 +112,8 @@ Without Kiwipiepy installed the engine degrades gracefully to the context-free p
 
 Because **both** the target and the ASR hypothesis pass through the same G2P, orthographic variance is neutralized — e.g. *감사합니다* and its surface spelling *감사함니다* score identically (100), as they should.
 
+**What G2P accuracy reaches.** On learner vocabulary drawn without the engine in view it matches the 표준국어대사전 pronunciation 96.0% of the time (Experiment 3b). A word the engine gets wrong directly misleads the 「標準発音」 guide the learner sees and the reference of the IPA channel, which bypasses the G2P. The Hangul-channel score is affected less, because both sides pass the same G2P and often go wrong the same way. So 96% is the accuracy of the reference-pronunciation engine, not of the learner assessment.
+
 
 **Across word boundaries.** Read as one phrase, the rules run over the gap too — 밥 먹어 → [밤머거] (§18 붙임), 옷 입어 → [온니버] (§29 붙임2), 밭 아래 → [바다래] (§15) — while a reader who pauses says [밥 머거]. Both are standard, so the target is built in both readings and each boundary is judged on its own: the reading with fewer errors *at that boundary* is the one scored there, ties keep the pausing reading, and the choice is recorded (`ScoreReport.linked`, `linked_boundaries` in the export) and drawn as ‿ in the word view. Deciding per boundary rather than per sentence keeps errors elsewhere from choosing the reading. Not covered: prosody — where the speaker actually paused is inferred from the phones, not measured, and §29's lexical exceptions (곧이어 → [고디어]) are not listed.
 ## Scoring & L1 Error Taxonomy
@@ -157,20 +159,27 @@ The bibliography with abstracts is in [`docs/REFERENCES.md`](docs/REFERENCES.md)
 
 ## Empirical Validation
 
-Eight reproducible experiments have been run (1, 2, 3, 3b, 4, 6, 6b, 8). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
+Eight reproducible experiments have been run (1, 2, 3, 3b, 4, 6, 6b, 8). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)). They are of two kinds. Whether the app can **assess a Japanese speaker's pronunciation** is answered by the first table, and within it mainly by Experiments 6 and 6b, which use real learner speech. The second table checks the parts that assessment is built from (the G2P, the scorer's determinism, vowel measurement); a high number there does not mean the learner assessment is accurate.
+
+**Evidence for assessing learner pronunciation**
 
 | # | Question | Result |
 |---|---|---|
-| 1 | Is LLM-generated IPA a valid scorer? | **No** — on identical input, the v1 LLM scorer fluctuated 89–93 (sd 1.45) across 10 attempts (9 valid), producing 4 different IPA transcriptions of the same word. The deterministic scorer: sd 0.0. The deterministic half runs in CI on every push (10 identical scorings, sd 0); the LLM half runs as a scheduled evaluation job. |
-| 2 | Does the pipeline detect injected L1 errors? (TTS perturbation study) | **80% pairwise ranking accuracy** over 10 sentence pairs; mean gap 10.3 points. Both failures trace to the documented ASR-error confound and are analyzed in the report. |
-| 3 | Does the G2P engine keep the rules it was fixed for? (regression set) | Context-free rules 51/51, morphology-conditioned 17/17, 사잇소리 0/5. The items were collected while building the engine and failures were labelled out of scope, so this is not a generalization figure. Runs in CI as a regression gate. |
-| 3b | Is it right on words chosen without looking at the engine? | 373 words drawn from the NIKL learner vocabulary list (한국어 학습용 어휘 목록) by a rule fixed in advance (fixed seed, stratified by phonological-rule environment), checked against the 표준국어대사전 pronunciation. Random stratum **96.0%** (144/150, 95% CI 91.5–98.2%), all items **95.2%** (355/373, 92.5–96.9%). Nothing excluded. 18 failures: 9 tensifications the spelling does not show (평가 [평까], 산속 [산쏙]), 4 from a rule bug where ㄷ+히 gave [티] instead of [치] (묻히다, 닫히다; fixed after the measurement), 2 Sino-Korean ㄴ+ㄹ → [ㄴㄴ] (등산로 [등산노]), and 3 others. |
-| 4 | Does the score track error *severity*? (graded 0–3 injection) | **Spearman ρ = −0.702** [95% CI −0.928, −0.325]; mean score strictly decreasing by severity (91.8→74.8), 87% monotonic steps. The scoring half runs in CI on fixed ASR outputs; TTS and ASR do not. A 2026-10 re-run with re-synthesized audio gave ρ = −0.599 [−0.871, −0.175] — both are kept (see [EVALUATION](docs/EVALUATION.md)). |
 | 6 | Does the score carry signal on **real Japanese-accented speech**? (615 clips, 198 speakers, AI-Hub L2 corpus) | **Yes, ordinally** — AUC 0.818 separating 상/하 speech-level ratings, ρ = 0.473 vs human ratings; detects transcriber-noted reading deviations at AUC 0.717. Also measures the ASR noise floor (mean 79.6 on faithful readings): absolute scores are not calibrated until the acoustic model is accent-tuned. |
 | 6b | Does it beat the classic **GOP baseline** (Witt & Young, 2000)? | **Yes, on every axis** — same 615 clips, same acoustic model, CTC likelihood-ratio GOP: 상/하 AUC 0.818 vs 0.606, ρ vs human ratings 0.473 vs 0.153, deviation detection 0.717 vs 0.635. Independent real-data support for scoring text-level similarity over raw model confidences. |
-| 8 | Can a vowel's F1/F2 against one reference (TTS) voice ground an instruction like "lower the jaw"? | **No** — two native voices already differ by a median 17 % per vowel (log ratio 0.16); even a 0.40 threshold flags 15.5 % of native vowels. Pooled over 26 sentences, native differences (up to 0.20 in F1) match the Japanese-style ㅓ shift (−0.15 to −0.23). No vowel instructions; the measurement is an admin-only research view (decision 18). |
+| 4 | Does the score track error *severity*? (graded 0–3 injection) | **Spearman ρ = −0.702** [95% CI −0.928, −0.325]; mean score strictly decreasing by severity (91.8→74.8), 87% monotonic steps. The scoring half runs in CI on fixed ASR outputs; TTS and ASR do not. A 2026-10 re-run with re-synthesized audio gave ρ = −0.599 [−0.871, −0.175] — both are kept (see [EVALUATION](docs/EVALUATION.md)). |
+| 2 | Does the pipeline detect injected L1 errors? (TTS perturbation study) | **80% pairwise ranking accuracy** over 10 sentence pairs; mean gap 10.3 points. Both failures trace to the documented ASR-error confound and are analyzed in the report. |
 
 ![ROC: jamo-alignment score vs CTC-GOP baseline](docs/assets/exp6_roc.png)
+
+**Component checks**
+
+| # | Question | Result |
+|---|---|---|
+| 3b | Is it right on words chosen without looking at the engine? | 373 words drawn from the NIKL learner vocabulary list (한국어 학습용 어휘 목록) by a rule fixed in advance (fixed seed, stratified by phonological-rule environment), checked against the 표준국어대사전 pronunciation. Random stratum **96.0%** (144/150, 95% CI 91.5–98.2%), all items **95.2%** (355/373, 92.5–96.9%). Nothing excluded. 18 failures: 9 tensifications the spelling does not show (평가 [평까], 산속 [산쏙]), 4 from a rule bug where ㄷ+히 gave [티] instead of [치] (묻히다, 닫히다; fixed after the measurement), 2 Sino-Korean ㄴ+ㄹ → [ㄴㄴ] (등산로 [등산노]), and 3 others. |
+| 3 | Does the G2P engine keep the rules it was fixed for? (regression set) | Context-free rules 51/51, morphology-conditioned 17/17, 사잇소리 0/5. The items were collected while building the engine and failures were labelled out of scope, so this is not a generalization figure. Runs in CI as a regression gate. |
+| 1 | Is LLM-generated IPA a valid scorer? | **No** — on identical input, the v1 LLM scorer fluctuated 89–93 (sd 1.45) across 10 attempts (9 valid), producing 4 different IPA transcriptions of the same word. The deterministic scorer: sd 0.0. The deterministic half runs in CI on every push (10 identical scorings, sd 0); the LLM half runs as a scheduled evaluation job. |
+| 8 | Can a vowel's F1/F2 against one reference (TTS) voice ground an instruction like "lower the jaw"? | **No** — two native voices already differ by a median 17 % per vowel (log ratio 0.16); even a 0.40 threshold flags 15.5 % of native vowels. Pooled over 26 sentences, native differences (up to 0.20 in F1) match the Japanese-style ㅓ shift (−0.15 to −0.23). No vowel instructions; the measurement is an admin-only research view (decision 18). |
 
 The recruited-rater correlation study with pronunciation-specific ratings (Experiment 5) remains designed and harness-ready (protocol: [docs/HUMAN_EVAL_PROTOCOL.md](docs/HUMAN_EVAL_PROTOCOL.md), analysis script: [`experiments/exp5_human_correlation.py`](experiments/exp5_human_correlation.py)); Experiment 6 covers its scale axis with corpus labels, Experiment 5 will cover its precision axis with anchored 1–5 pronunciation ratings.
 
@@ -243,10 +252,10 @@ python -m pytest tests/ -q
 
 ## Operations
 
-- **Measurement works without the LLM:** measurement (deterministic G2P, CTC alignment, phoneme scoring) is separate from the LLM. Without a Gemini key, or when the call fails, the score and the phoneme analysis still render; only the coaching text and the JP→KR translation are missing.
+- **Measurement works without the LLM:** measurement (deterministic G2P, CTC alignment, phoneme scoring) is separate from the LLM. Without a Gemini key, or when the call fails, the score and the phoneme analysis still render; only the coaching text and the JP→KR translation are missing (or come from OpenAI if its key is set). Each request has a 60-second limit per model, so a model that never answers cannot hold the result view.
 - **Models load once:** Whisper, Wav2Vec2 and the phoneme recognizer are loaded once per process with `@st.cache_resource`.
 - **Temporary audio is deleted right away:** after `ffmpeg` converts the take to 16 kHz mono, the input and converted temporary files are removed. Recordings kept for the history are limited to the 50 most recent attempts.
-- **No audio goes to the LLM:** Gemini Flash (`temperature=0.2`) receives only structured evidence — error tags, IPA, score.
+- **No audio goes to the LLM:** The LLM (Gemini Flash at `temperature=0.2`, OpenAI as fallback) receives only structured evidence — error tags, IPA, score.
 
 ## Limitations & Roadmap
 

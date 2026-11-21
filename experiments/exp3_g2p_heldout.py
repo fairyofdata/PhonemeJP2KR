@@ -1,10 +1,12 @@
-"""Experiment 3 — G2P engine accuracy on a held-out evaluation set.
+"""Experiment 3 — G2P regression set.
 
-Evaluates src/g2p.py surface-form conversion against gold standard
-pronunciations (표준국어대사전) that were NOT used while developing the
-engine or its unit tests. In-scope (core) and out-of-scope (morphology-
-dependent) items are reported separately: the latter quantify documented
-limitations rather than defects.
+Checks src/g2p.py surface-form conversion against gold pronunciations
+(표준국어대사전) on a fixed set disjoint from the unit tests. The items
+were collected while the engine was built and bucketed by what it handles
+(the morph bucket holds the failures src/morphology.py was written to
+fix), so this is a regression gate, not a generalization measure; that
+is Experiment 3b (exp3b_g2p_benchmark.py). Out-of-scope items are
+reported separately as documented limitations.
 
 Usage:  python experiments/exp3_g2p_heldout.py [--check]
         --check: exit non-zero if in-scope accuracy drops below 100%
