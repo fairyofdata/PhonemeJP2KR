@@ -74,7 +74,7 @@ when it is absent.
 **Why.** Boundary detection is the only part that needs a tagger, and a
 naive boundary turns 학생입니다 into \*[학쌩님니다].
 
-**Consequence.** CI runs the full held-out gate with only pytest and
+**Consequence.** CI runs the full Experiment 3 regression gate with only pytest and
 kiwipiepy installed — no torch, no models.
 
 ---
@@ -376,7 +376,7 @@ need it.
 
 ## 16. What of Experiments 1 and 4 runs in CI
 
-**Context.** CI ran the unit tests and the Experiment 3 held-out gate.
+**Context.** CI ran the unit tests and the Experiment 3 regression gate.
 Experiments 1 and 4 were run by hand, so "the evaluation runs in CI" was
 true of one experiment only. The CI job installs pytest and kiwipiepy
 and nothing else — no torch, no API key — and that stays.
