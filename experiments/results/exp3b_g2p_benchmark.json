@@ -1,0 +1,1145 @@
+{
+  "protocol": "experiments/data/g2p_bench_protocol.md",
+  "repo_commit": "c4c9df80402d786060828ca2d241fdbea4e75553",
+  "n_items": 373,
+  "skipped_no_gold": {
+    "no 발음 field": 3,
+    "no headword match": 5,
+    "no entry matches POS/Hanja": 2
+  },
+  "morphology_layer_active": true,
+  "kiwipiepy_version": "0.23.2",
+  "with_morphology": {
+    "overall": {
+      "n": 373,
+      "correct": 355,
+      "accuracy": 0.9517,
+      "wilson95": [
+        0.925,
+        0.9693
+      ]
+    },
+    "random_stratum": {
+      "n": 150,
+      "correct": 144,
+      "accuracy": 0.96,
+      "wilson95": [
+        0.9155,
+        0.9815
+      ]
+    },
+    "per_rule": {
+      "liaison": {
+        "n": 65,
+        "correct": 63,
+        "accuracy": 0.9692,
+        "wilson95": [
+          0.8946,
+          0.9915
+        ]
+      },
+      "nasalisation": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "tensification": {
+        "n": 64,
+        "correct": 62,
+        "accuracy": 0.9688,
+        "wilson95": [
+          0.893,
+          0.9914
+        ]
+      },
+      "lateralisation": {
+        "n": 39,
+        "correct": 37,
+        "accuracy": 0.9487,
+        "wilson95": [
+          0.8311,
+          0.9858
+        ]
+      },
+      "aspiration": {
+        "n": 57,
+        "correct": 52,
+        "accuracy": 0.9123,
+        "wilson95": [
+          0.8106,
+          0.9619
+        ]
+      },
+      "palatalisation": {
+        "n": 12,
+        "correct": 7,
+        "accuracy": 0.5833,
+        "wilson95": [
+          0.3195,
+          0.8067
+        ]
+      },
+      "n_insertion": {
+        "n": 45,
+        "correct": 43,
+        "accuracy": 0.9556,
+        "wilson95": [
+          0.8517,
+          0.9877
+        ]
+      },
+      "cluster": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      }
+    },
+    "per_rule_stratum": {
+      "liaison": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      },
+      "nasalisation": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "tensification": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      },
+      "lateralisation": {
+        "n": 39,
+        "correct": 37,
+        "accuracy": 0.9487,
+        "wilson95": [
+          0.8311,
+          0.9858
+        ]
+      },
+      "aspiration": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      },
+      "palatalisation": {
+        "n": 12,
+        "correct": 7,
+        "accuracy": 0.5833,
+        "wilson95": [
+          0.3195,
+          0.8067
+        ]
+      },
+      "n_insertion": {
+        "n": 40,
+        "correct": 38,
+        "accuracy": 0.95,
+        "wilson95": [
+          0.835,
+          0.9862
+        ]
+      },
+      "cluster": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      }
+    },
+    "failures": [
+      {
+        "spelling": "다양성",
+        "gold": "다양썽",
+        "pred": "다양성",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=409729"
+        ]
+      },
+      {
+        "spelling": "발생",
+        "gold": "발쌩",
+        "pred": "발생",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=428654"
+        ]
+      },
+      {
+        "spelling": "산속",
+        "gold": "산쏙",
+        "pred": "산속",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=440506"
+        ]
+      },
+      {
+        "spelling": "평가하다",
+        "gold": "평까하다",
+        "pred": "평가하다",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=358539"
+        ]
+      },
+      {
+        "spelling": "대가",
+        "gold": "대까",
+        "pred": "대가",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=79519"
+        ]
+      },
+      {
+        "spelling": "물고기",
+        "gold": "물꼬기",
+        "pred": "물고기",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=123197"
+        ]
+      },
+      {
+        "spelling": "발걸음",
+        "gold": "발꺼름",
+        "pred": "발거름",
+        "tags": [
+          "liaison"
+        ],
+        "strata": [
+          "liaison"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=427142"
+        ]
+      },
+      {
+        "spelling": "중요성",
+        "gold": "중요썽",
+        "pred": "중요성",
+        "tags": [
+          "n_insertion"
+        ],
+        "strata": [
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=311442"
+        ]
+      },
+      {
+        "spelling": "외갓집",
+        "gold": "외가찝/웨갇찝",
+        "pred": "외갇찝",
+        "tags": [
+          "tensification"
+        ],
+        "strata": [
+          "tensification"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=462303"
+        ]
+      },
+      {
+        "spelling": "쓸데없다",
+        "gold": "쓸떼업따",
+        "pred": "쓸데업따",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=208296"
+        ]
+      },
+      {
+        "spelling": "곧이어",
+        "gold": "고디어",
+        "pred": "고지어",
+        "tags": [
+          "liaison",
+          "n_insertion",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation",
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=394262"
+        ]
+      },
+      {
+        "spelling": "결석하다",
+        "gold": "결써카다",
+        "pred": "결서카다",
+        "tags": [
+          "aspiration"
+        ],
+        "strata": [
+          "aspiration"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=391209"
+        ]
+      },
+      {
+        "spelling": "묻히다",
+        "gold": "무치다",
+        "pred": "무티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424564",
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424556"
+        ]
+      },
+      {
+        "spelling": "닫히다",
+        "gold": "다치다",
+        "pred": "다티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=413695"
+        ]
+      },
+      {
+        "spelling": "굳히다",
+        "gold": "구치다",
+        "pred": "구티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=402098"
+        ]
+      },
+      {
+        "spelling": "등산로",
+        "gold": "등산노",
+        "pred": "등살로",
+        "tags": [
+          "lateralisation"
+        ],
+        "strata": [
+          "lateralisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=416360"
+        ]
+      },
+      {
+        "spelling": "생산력",
+        "gold": "생산녁",
+        "pred": "생살력",
+        "tags": [
+          "lateralisation"
+        ],
+        "strata": [
+          "lateralisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=443386"
+        ]
+      },
+      {
+        "spelling": "갇히다",
+        "gold": "가치다",
+        "pred": "가티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=387479"
+        ]
+      }
+    ]
+  },
+  "rules_only": {
+    "overall": {
+      "n": 373,
+      "correct": 336,
+      "accuracy": 0.9008,
+      "wilson95": [
+        0.8663,
+        0.9272
+      ]
+    },
+    "random_stratum": {
+      "n": 150,
+      "correct": 141,
+      "accuracy": 0.94,
+      "wilson95": [
+        0.8899,
+        0.9681
+      ]
+    },
+    "per_rule": {
+      "liaison": {
+        "n": 65,
+        "correct": 57,
+        "accuracy": 0.8769,
+        "wilson95": [
+          0.7755,
+          0.9363
+        ]
+      },
+      "nasalisation": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      },
+      "tensification": {
+        "n": 64,
+        "correct": 47,
+        "accuracy": 0.7344,
+        "wilson95": [
+          0.6152,
+          0.827
+        ]
+      },
+      "lateralisation": {
+        "n": 39,
+        "correct": 37,
+        "accuracy": 0.9487,
+        "wilson95": [
+          0.8311,
+          0.9858
+        ]
+      },
+      "aspiration": {
+        "n": 57,
+        "correct": 52,
+        "accuracy": 0.9123,
+        "wilson95": [
+          0.8106,
+          0.9619
+        ]
+      },
+      "palatalisation": {
+        "n": 12,
+        "correct": 7,
+        "accuracy": 0.5833,
+        "wilson95": [
+          0.3195,
+          0.8067
+        ]
+      },
+      "n_insertion": {
+        "n": 45,
+        "correct": 39,
+        "accuracy": 0.8667,
+        "wilson95": [
+          0.7382,
+          0.9374
+        ]
+      },
+      "cluster": {
+        "n": 40,
+        "correct": 26,
+        "accuracy": 0.65,
+        "wilson95": [
+          0.4951,
+          0.7787
+        ]
+      }
+    },
+    "per_rule_stratum": {
+      "liaison": {
+        "n": 40,
+        "correct": 37,
+        "accuracy": 0.925,
+        "wilson95": [
+          0.8014,
+          0.9742
+        ]
+      },
+      "nasalisation": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      },
+      "tensification": {
+        "n": 40,
+        "correct": 35,
+        "accuracy": 0.875,
+        "wilson95": [
+          0.7389,
+          0.9454
+        ]
+      },
+      "lateralisation": {
+        "n": 39,
+        "correct": 37,
+        "accuracy": 0.9487,
+        "wilson95": [
+          0.8311,
+          0.9858
+        ]
+      },
+      "aspiration": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 0.975,
+        "wilson95": [
+          0.8712,
+          0.9956
+        ]
+      },
+      "palatalisation": {
+        "n": 12,
+        "correct": 7,
+        "accuracy": 0.5833,
+        "wilson95": [
+          0.3195,
+          0.8067
+        ]
+      },
+      "n_insertion": {
+        "n": 40,
+        "correct": 35,
+        "accuracy": 0.875,
+        "wilson95": [
+          0.7389,
+          0.9454
+        ]
+      },
+      "cluster": {
+        "n": 40,
+        "correct": 26,
+        "accuracy": 0.65,
+        "wilson95": [
+          0.4951,
+          0.7787
+        ]
+      }
+    },
+    "failures": [
+      {
+        "spelling": "눈감다",
+        "gold": "눈감따",
+        "pred": "눈감다",
+        "tags": [
+          "tensification"
+        ],
+        "strata": [
+          "random",
+          "tensification"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=410330"
+        ]
+      },
+      {
+        "spelling": "다양성",
+        "gold": "다양썽",
+        "pred": "다양성",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=409729"
+        ]
+      },
+      {
+        "spelling": "발생",
+        "gold": "발쌩",
+        "pred": "발생",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=428654"
+        ]
+      },
+      {
+        "spelling": "산속",
+        "gold": "산쏙",
+        "pred": "산속",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=440506"
+        ]
+      },
+      {
+        "spelling": "꽃잎",
+        "gold": "꼰닙",
+        "pred": "꼬칩",
+        "tags": [
+          "liaison",
+          "n_insertion"
+        ],
+        "strata": [
+          "random",
+          "liaison",
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=401377"
+        ]
+      },
+      {
+        "spelling": "평가하다",
+        "gold": "평까하다",
+        "pred": "평가하다",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=358539"
+        ]
+      },
+      {
+        "spelling": "대가",
+        "gold": "대까",
+        "pred": "대가",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=79519"
+        ]
+      },
+      {
+        "spelling": "품다",
+        "gold": "품따",
+        "pred": "품다",
+        "tags": [
+          "tensification"
+        ],
+        "strata": [
+          "random",
+          "tensification"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=499901",
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=358261",
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=358262"
+        ]
+      },
+      {
+        "spelling": "물고기",
+        "gold": "물꼬기",
+        "pred": "물고기",
+        "tags": [],
+        "strata": [
+          "random"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=123197"
+        ]
+      },
+      {
+        "spelling": "발걸음",
+        "gold": "발꺼름",
+        "pred": "발거름",
+        "tags": [
+          "liaison"
+        ],
+        "strata": [
+          "liaison"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=427142"
+        ]
+      },
+      {
+        "spelling": "엷다",
+        "gold": "열따",
+        "pred": "열다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "tensification",
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=459144"
+        ]
+      },
+      {
+        "spelling": "얇다",
+        "gold": "얄따",
+        "pred": "얄다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "tensification",
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=457976"
+        ]
+      },
+      {
+        "spelling": "중요성",
+        "gold": "중요썽",
+        "pred": "중요성",
+        "tags": [
+          "n_insertion"
+        ],
+        "strata": [
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=311442"
+        ]
+      },
+      {
+        "spelling": "외갓집",
+        "gold": "외가찝/웨갇찝",
+        "pred": "외갇찝",
+        "tags": [
+          "tensification"
+        ],
+        "strata": [
+          "tensification"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=462303"
+        ]
+      },
+      {
+        "spelling": "불이익",
+        "gold": "불리익",
+        "pred": "부리익",
+        "tags": [
+          "liaison",
+          "n_insertion"
+        ],
+        "strata": [
+          "liaison",
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=436955"
+        ]
+      },
+      {
+        "spelling": "쓸데없다",
+        "gold": "쓸떼업따",
+        "pred": "쓸데업따",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=208296"
+        ]
+      },
+      {
+        "spelling": "곧이어",
+        "gold": "고디어",
+        "pred": "고지어",
+        "tags": [
+          "liaison",
+          "n_insertion",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation",
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=394262"
+        ]
+      },
+      {
+        "spelling": "결석하다",
+        "gold": "결써카다",
+        "pred": "결서카다",
+        "tags": [
+          "aspiration"
+        ],
+        "strata": [
+          "aspiration"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=391209"
+        ]
+      },
+      {
+        "spelling": "한여름",
+        "gold": "한녀름",
+        "pred": "하녀름",
+        "tags": [
+          "liaison",
+          "n_insertion"
+        ],
+        "strata": [
+          "n_insertion"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=505190"
+        ]
+      },
+      {
+        "spelling": "넓다",
+        "gold": "널따",
+        "pred": "널다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=411080"
+        ]
+      },
+      {
+        "spelling": "밟다",
+        "gold": "밥따",
+        "pred": "발다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=134838"
+        ]
+      },
+      {
+        "spelling": "묻히다",
+        "gold": "무치다",
+        "pred": "무티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424564",
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424556"
+        ]
+      },
+      {
+        "spelling": "닫히다",
+        "gold": "다치다",
+        "pred": "다티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=413695"
+        ]
+      },
+      {
+        "spelling": "옛날이야기",
+        "gold": "옌날리야기",
+        "pred": "옌나리야기",
+        "tags": [
+          "liaison",
+          "n_insertion",
+          "nasalisation"
+        ],
+        "strata": [
+          "nasalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=240174"
+        ]
+      },
+      {
+        "spelling": "굳히다",
+        "gold": "구치다",
+        "pred": "구티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=402098"
+        ]
+      },
+      {
+        "spelling": "등산로",
+        "gold": "등산노",
+        "pred": "등살로",
+        "tags": [
+          "lateralisation"
+        ],
+        "strata": [
+          "lateralisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=416360"
+        ]
+      },
+      {
+        "spelling": "앉다",
+        "gold": "안따",
+        "pred": "안다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=451555"
+        ]
+      },
+      {
+        "spelling": "닮다",
+        "gold": "담따",
+        "pred": "담다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=413530"
+        ]
+      },
+      {
+        "spelling": "삶다",
+        "gold": "삼따",
+        "pred": "삼다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=442006"
+        ]
+      },
+      {
+        "spelling": "주저앉다",
+        "gold": "주저안따",
+        "pred": "주저안다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=480503"
+        ]
+      },
+      {
+        "spelling": "끝없다",
+        "gold": "끄덥따",
+        "pred": "끄텁따",
+        "tags": [
+          "cluster",
+          "liaison",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=58033"
+        ]
+      },
+      {
+        "spelling": "굶다",
+        "gold": "굼따",
+        "pred": "굼다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=397461"
+        ]
+      },
+      {
+        "spelling": "맛없다",
+        "gold": "마덥따",
+        "pred": "마섭따",
+        "tags": [
+          "cluster",
+          "liaison",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=420354"
+        ]
+      },
+      {
+        "spelling": "생산력",
+        "gold": "생산녁",
+        "pred": "생살력",
+        "tags": [
+          "lateralisation"
+        ],
+        "strata": [
+          "lateralisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=443386"
+        ]
+      },
+      {
+        "spelling": "가라앉다",
+        "gold": "가라안따",
+        "pred": "가라안다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=383277"
+        ]
+      },
+      {
+        "spelling": "젊다",
+        "gold": "점따",
+        "pred": "점다",
+        "tags": [
+          "cluster",
+          "tensification"
+        ],
+        "strata": [
+          "cluster"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=479139"
+        ]
+      },
+      {
+        "spelling": "갇히다",
+        "gold": "가치다",
+        "pred": "가티다",
+        "tags": [
+          "aspiration",
+          "palatalisation"
+        ],
+        "strata": [
+          "palatalisation"
+        ],
+        "source": [
+          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=387479"
+        ]
+      }
+    ]
+  }
+}

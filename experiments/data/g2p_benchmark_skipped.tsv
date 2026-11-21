@@ -1,0 +1,12 @@
+# Drawn spellings skipped because the dictionary gives no gold.
+# Columns: perm_index, spelling, env_tags, reason, stdict_word_nos
+46	스케줄		no 발음 field	201383
+49	싶어지다	liaison	no headword match	
+52	어두워지다		no headword match	
+94	심각해지다	aspiration	no headword match	
+149	검정색		no headword match	
+329	온라인	lateralisation	no 발음 field	464641
+348	몇십	tensification	no headword match	
+357	팩스	tensification	no 발음 field	495771
+2022	낡다	cluster,tensification	no entry matches POS/Hanja	
+3209	잘나다	lateralisation	no entry matches POS/Hanja	

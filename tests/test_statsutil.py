@@ -8,6 +8,7 @@ from experiments.statsutil import (
     pearson_r,
     rank_auc,
     spearman_rho,
+    wilson_interval,
 )
 
 
@@ -75,3 +76,26 @@ def test_bootstrap_ci_brackets_estimate():
     lo, hi = bootstrap_ci(x, y, spearman_rho, n_boot=500)
     assert lo <= rho <= hi
     assert lo > 0.8  # strongly monotonic data → tight positive CI
+
+
+def test_wilson_known_value():
+    # 8/10 → [0.4902, 0.9433] (Wilson 1927; matches statsmodels proportion_confint)
+    lo, hi = wilson_interval(8, 10)
+    assert lo == pytest.approx(0.4902, abs=1e-4)
+    assert hi == pytest.approx(0.9433, abs=1e-4)
+
+
+def test_wilson_bounds_at_extremes():
+    lo, hi = wilson_interval(10, 10)
+    assert hi == pytest.approx(1.0)
+    assert 0.69 < lo < 0.73  # 10/10 is not proof of 100%
+    lo, hi = wilson_interval(0, 10)
+    assert lo == pytest.approx(0.0)
+    assert 0.27 < hi < 0.31
+
+
+def test_wilson_rejects_bad_counts():
+    with pytest.raises(ValueError):
+        wilson_interval(1, 0)
+    with pytest.raises(ValueError):
+        wilson_interval(5, 4)

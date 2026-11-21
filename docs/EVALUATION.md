@@ -1,6 +1,6 @@
 # Empirical Evaluation
 
-Seven executed experiments validate the system's core claims — including
+Eight executed experiments validate the system's core claims — including
 real Japanese-accented Korean speech (Exp 6) and a head-to-head against
 the classic GOP baseline (Exp 6b) — and a recruited-rater study (Exp 5)
 is fully designed and harness-ready.
@@ -90,12 +90,19 @@ recordings of Japanese learners; see Future Work.
 
 ---
 
-## Experiment 3 — G2P engine accuracy on held-out data
+## Experiment 3 — G2P regression set
 
-**Question.** The rule engine was developed against ~30 textbook examples
-(now unit tests). Does it generalize to unseen items?
+**Question.** Does the engine keep handling the cases it was built and
+fixed for?
 
-**Method.** A 73-item evaluation set with gold labels from 표준국어대사전
+**What this set is, and is not.** It was first written up as a held-out
+generalization test. It is not one: the items were collected while the
+engine was being built, items it failed were labelled out of scope, and 9
+of the 17 morph items are the failures `src/morphology.py` was later
+written to fix. 100% here means no regression, not that the engine
+generalizes. The generalization estimate is **Experiment 3b**.
+
+**Method.** A 73-item set with gold labels from 표준국어대사전
 pronunciation fields, in three buckets: 51 items exercising the
 context-free rule pipeline (disjoint from the unit-test examples),
 17 items exercising the morphology-conditioned layer (added with
@@ -125,6 +132,105 @@ Sino-Korean ㄴ+ㄹ→[ㄴㄴ] (의견란→[의견난]). Remaining out-of-scope
 **Note on library comparison.** A head-to-head with `g2pK` was attempted but
 the library cannot be installed on Windows/Python 3.13 (its `python-mecab-ko`
 dependency fails to build). A comparison on Linux CI is future work.
+
+---
+
+## Experiment 3b — G2P accuracy on words nobody picked
+
+**Question.** On words chosen without looking at the engine, how often
+does `to_surface` give the dictionary's standard pronunciation?
+
+**Method.** The protocol
+([`g2p_bench_protocol.md`](../experiments/data/g2p_bench_protocol.md))
+was committed before the engine was run on any item, and the item list
+and gold were committed before the scorer existed (git history:
+`90506af` → `c4c9df8` → scorer).
+
+* **Frame.** 국립국어원 「한국어 학습용 어휘 목록」 (2003, 5,965 rows;
+  [`nikl_learner_vocab.tsv`](../experiments/data/nikl_learner_vocab.tsv)),
+  minus proper nouns and contracted forms, as 5,470 unique spellings.
+* **Rule environments** are tagged from spelling and POS alone (e.g. an
+  obstruent coda before ㄴ/ㅁ/ㄹ is a nasalisation environment). The
+  builder never imports the engine.
+* **Draw.** One shuffle with seed 20261121. Walking it gives a `random`
+  stratum (first 150 spellings) and one stratum per rule (first 40
+  carrying that environment; all of them for lateralisation, 41 in the
+  frame, and palatalisation, 12). This gives 373 unique items.
+* **Gold.** The 발음 field of the matching 표준국어대사전 entry, read
+  automatically from kdict.korean.go.kr, with the entry number stored per
+  item ([`g2p_benchmark.tsv`](../experiments/data/g2p_benchmark.tsv)).
+  Entries are matched by Hanja where the list gives it, else by POS. Both
+  readings are accepted where the dictionary gives two (사회 [사회/사훼]).
+  Vowel length is dropped. Ten drawn spellings had no gold (not a
+  headword, or no 발음 field) and were skipped by rule before scoring
+  ([`g2p_benchmark_skipped.tsv`](../experiments/data/g2p_benchmark_skipped.tsv)).
+  Ten items checked by hand against the dictionary text all matched.
+* **No scope exclusions.** 사잇소리 and Sino-Korean tensification count
+  like everything else.
+
+Scripts: [`build_g2p_benchmark.py`](../experiments/build_g2p_benchmark.py)
+(draw + gold, network once, then cached),
+[`exp3b_g2p_benchmark.py`](../experiments/exp3b_g2p_benchmark.py)
+(scoring, offline); results:
+[`exp3b_g2p_benchmark.json`](../experiments/results/exp3b_g2p_benchmark.json).
+
+**Results** (95% Wilson intervals; per-rule rows count every item with
+that environment, whichever stratum drew it):
+
+| | With morphology layer (app) | Rules only |
+|---|---|---|
+| **All items** | **355/373 = 95.2%** [92.5, 96.9] | 336/373 = 90.1% [86.6, 92.7] |
+| **Random stratum** (unbiased for the frame) | **144/150 = 96.0%** [91.5, 98.2] | 141/150 = 94.0% [89.0, 96.8] |
+| Liaison | 63/65 = 96.9% [89.5, 99.2] | 57/65 = 87.7% |
+| Nasalisation | 40/40 = 100% [91.2, 100] | 39/40 = 97.5% |
+| Tensification | 62/64 = 96.9% [89.3, 99.1] | 47/64 = 73.4% |
+| Lateralisation | 37/39 = 94.9% [83.1, 98.6] | 37/39 = 94.9% |
+| Aspiration | 52/57 = 91.2% [81.1, 96.2] | 52/57 = 91.2% |
+| Palatalisation | **7/12 = 58.3%** [31.9, 80.7] | 7/12 = 58.3% |
+| ㄴ-insertion | 43/45 = 95.6% [85.2, 98.8] | 39/45 = 86.7% |
+| Cluster simplification | 39/40 = 97.5% [87.1, 99.6] | 26/40 = 65.0% |
+
+**All 18 failures** (with the morphology layer), grouped by cause after
+scoring. The grouping describes the failures and removes none of them:
+
+| Cause | Items (gold → engine) |
+|---|---|
+| ㄷ + 히 gives [티], not [치] (표준발음법 제17항 붙임) | 묻히다 [무치다] → [무티다], 닫히다 [다치다] → [다티다], 굳히다 [구치다] → [구티다], 갇히다 [가치다] → [가티다] |
+| Palatalisation applied where 이 is not a suffix | 곧이어 [고디어] → [고지어] |
+| Tensification not visible in spelling: Sino-Korean ㄹ + ㄷ/ㅅ/ㅈ (제26항), Sino-Korean exceptions, 사잇소리 compounds | 발생 [발쌩], 결석하다 [결써카다], 다양성 [다양썽], 중요성 [중요썽], 평가하다 [평까하다], 대가 [대까], 산속 [산쏙], 물고기 [물꼬기], 발걸음 [발꺼름] (engine: no tensing) |
+| Tensification after the adnominal ending -ㄹ (제27항) | 쓸데없다 [쓸떼업따] → [쓸데업따] |
+| ㄴ + ㄹ read [ㄴㄴ] across a Sino-Korean morpheme boundary (제20항 다만) | 등산로 [등산노] → [등살로], 생산력 [생산녁] → [생살력] |
+| A combination the dictionary does not print | 외갓집 [외가찝/웨갇찝] → [외갇찝] |
+
+The last item is arguably a notation artifact: 제30항 allows [ㄷ] for
+사이시옷 and 제4항 allows [웨] for ㅚ, so [외갇찝] follows the rules,
+but the dictionary prints only two of the four combinations, so by the
+protocol it is a failure.
+
+**Interpretation.**
+1. On a random draw from the learner vocabulary the engine matches the
+   dictionary **96.0%** of the time (lower bound 91.5%). That is the
+   number to quote for generalization. All six random-stratum failures
+   are tensification that the spelling does not show.
+2. The per-rule strata found a **rule bug** that the regression set
+   never exercised: ㄷ + 히 → [ㅊ] (묻히다, 닫히다). It is 4 of the 12
+   palatalisation items, and a context-free fix, not a scope question.
+   It is listed as a follow-up and not fixed here so that this
+   measurement stays a measurement of the engine as it was.
+3. The morphology layer is worth 5 points overall. It accounts for most
+   of the tensification (73% → 97%) and cluster (65% → 98%) gains: verb
+   stems such as 앉다 [안따] and 넓다 [널따].
+4. The 9 tensification misses are the known limitation (README:
+   사잇소리 needs semantics). Exp 3 had labelled such items out of scope
+   and left them out of the score. Here they are counted, and they are
+   the largest single source of error.
+
+**Threats to validity.** The gold is one dictionary's citation form of
+the word in isolation. Sentence-level effects (linking across words) are
+not tested. The frame is learner vocabulary, which leans toward common
+and Sino-Korean words. The per-rule cells are small (12 to 65 items), so
+their intervals are wide. Read the palatalisation cell for the bug it
+exposes, not as an estimate.
 
 ---
 
@@ -427,3 +533,9 @@ voice — see Future Work.
    region to compare against; a learner's pooled tendency outside that
    region (across their own takes) could then be named. Re-run
    Experiment 8's comparison against the region before showing it.
+6. **Act on the Exp 3b failures, then draw a fresh benchmark.** Fix
+   ㄷ + 히 → [ㅊ], and decide whether 제20항 다만 (등산로 [등산노]) and
+   제27항 (-ㄹ + lenis) belong in the morphology layer. Once fixes are
+   made against these 373 items, they become a development set too.
+   Measure the next generalization claim on a new draw (a new seed, or
+   items not yet drawn from the same permutation).

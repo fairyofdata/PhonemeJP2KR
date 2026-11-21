@@ -157,13 +157,14 @@ The bibliography with abstracts is in [`docs/REFERENCES.md`](docs/REFERENCES.md)
 
 ## Empirical Validation
 
-Seven reproducible experiments have been run (1, 2, 3, 4, 6, 6b, 8). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
+Eight reproducible experiments have been run (1, 2, 3, 3b, 4, 6, 6b, 8). Experiment 5, a recruited-rater correlation study, is designed but not yet run — see below the table ([`experiments/`](experiments/), full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
 
 | # | Question | Result |
 |---|---|---|
 | 1 | Is LLM-generated IPA a valid scorer? | **No** — on identical input, the v1 LLM scorer fluctuated 89–93 (sd 1.45) across 10 attempts (9 valid), producing 4 different IPA transcriptions of the same word. The deterministic scorer: sd 0.0. The deterministic half runs in CI on every push (10 identical scorings, sd 0); the LLM half runs as a scheduled evaluation job. |
 | 2 | Does the pipeline detect injected L1 errors? (TTS perturbation study) | **80% pairwise ranking accuracy** over 10 sentence pairs; mean gap 10.3 points. Both failures trace to the documented ASR-error confound and are analyzed in the report. |
-| 3 | Does the G2P engine generalize beyond its dev examples? | **100% (51/51)** on held-out context-free rules and **100% (17/17)** on morphology-conditioned items; 0/5 on semantics-dependent 사잇소리 items, matching the documented scope. Runs in CI as a regression gate. |
+| 3 | Does the G2P engine keep the rules it was fixed for? (regression set) | Context-free rules 51/51, morphology-conditioned 17/17, 사잇소리 0/5. The items were collected while building the engine and failures were labelled out of scope, so this is not a generalization figure. Runs in CI as a regression gate. |
+| 3b | Is it right on words chosen without looking at the engine? | 373 words drawn from the NIKL learner vocabulary list (한국어 학습용 어휘 목록) by a rule fixed in advance (fixed seed, stratified by phonological-rule environment), checked against the 표준국어대사전 pronunciation. Random stratum **96.0%** (144/150, 95% CI 91.5–98.2%), all items **95.2%** (355/373, 92.5–96.9%). Nothing excluded. 18 failures: 9 tensifications the spelling does not show (평가 [평까], 산속 [산쏙]), 4 from a rule bug where ㄷ+히 gives [티] instead of [치] (묻히다, 닫히다), 2 Sino-Korean ㄴ+ㄹ → [ㄴㄴ] (등산로 [등산노]), and 3 others. |
 | 4 | Does the score track error *severity*? (graded 0–3 injection) | **Spearman ρ = −0.702** [95% CI −0.928, −0.325]; mean score strictly decreasing by severity (91.8→74.8), 87% monotonic steps. The scoring half runs in CI on fixed ASR outputs; TTS and ASR do not. A 2026-10 re-run with re-synthesized audio gave ρ = −0.599 [−0.871, −0.175] — both are kept (see [EVALUATION](docs/EVALUATION.md)). |
 | 6 | Does the score carry signal on **real Japanese-accented speech**? (615 clips, 198 speakers, AI-Hub L2 corpus) | **Yes, ordinally** — AUC 0.818 separating 상/하 speech-level ratings, ρ = 0.473 vs human ratings; detects transcriber-noted reading deviations at AUC 0.717. Also measures the ASR noise floor (mean 79.6 on faithful readings): absolute scores are not calibrated until the acoustic model is accent-tuned. |
 | 6b | Does it beat the classic **GOP baseline** (Witt & Young, 2000)? | **Yes, on every axis** — same 615 clips, same acoustic model, CTC likelihood-ratio GOP: 상/하 AUC 0.818 vs 0.606, ρ vs human ratings 0.473 vs 0.153, deviation detection 0.717 vs 0.635. Independent real-data support for scoring text-level similarity over raw model confidences. |
@@ -252,6 +253,7 @@ python -m pytest tests/ -q
 Known limitations of the rule engine (documented in [`src/g2p.py`](src/g2p.py)):
 - 사잇소리 tensification in native compounds (강가 → [강까], 밤길 → [밤낄]) — requires semantic compound analysis, beyond POS tagging
 - Morphology-conditioned rules depend on Kiwipiepy's POS disambiguation; genuinely ambiguous eojeols (e.g. bare 신고: noun [신고] vs verb [신꼬]) resolve to Kiwi's most probable reading
+- Failures found by Experiment 3b, not yet fixed: ㄷ+히 → [티] (묻히다 [무치다]), Sino-Korean ㄴ+ㄹ → [ㄴㄴ] (등산로 [등산노]), Sino-Korean ㄹ+ㅅ tensification (발생 [발쌩]), tensification after the adnominal -ㄹ (쓸데없다 [쓸떼업따])
 
 Recorder noise (a button click, a throat clear) is transcribed by the LM-free acoustics channel and would score as an insertion. [`src/preprocess.py`](src/preprocess.py) drops such a chunk only when it sits at the edge of the take, is separated by a pause (CTC character offsets), and removing it raises the score — so an epenthetic vowel, which is continuous with the speech, is never removed. Noise that overlaps the speech itself is not separable this way.
 
