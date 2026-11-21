@@ -62,3 +62,6 @@ docs/private/
 # AI-Hub L2 corpus extracts (license forbids redistribution; aggregate
 # results in experiments/results/ are committed instead)
 experiments/data/l2_aihub/
+
+# Exp 3b dictionary response cache
+experiments/data/.stdict_cache/
