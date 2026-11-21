@@ -29,6 +29,10 @@ from src.g2p import to_surface, to_ipa, to_jamo_sequence
     # palatalization (구개음화)
     ("같이", "가치"),
     ("굳이", "구지"),
+    ("받히다", "바치다"),   # §17 붙임: ㄷ + 히 → [치], not [티]
+    ("걷히다", "거치다"),
+    ("맏형", "마텽"),       # only before ㅣ: ㄷ + 형 stays aspirated
+    ("입학", "이팍"),       # other obstruent + ㅎ unchanged
     # liaison (연음)
     ("한국어", "한구거"),
     ("음악", "으막"),

@@ -1,6 +1,6 @@
 {
   "protocol": "experiments/data/g2p_bench_protocol.md",
-  "repo_commit": "c4c9df80402d786060828ca2d241fdbea4e75553",
+  "repo_commit": "d6ee07ddedf641fb39e410e7686bb3f4f6117982",
   "n_items": 373,
   "skipped_no_gold": {
     "no 발음 field": 3,
@@ -12,11 +12,11 @@
   "with_morphology": {
     "overall": {
       "n": 373,
-      "correct": 355,
-      "accuracy": 0.9517,
+      "correct": 359,
+      "accuracy": 0.9625,
       "wilson95": [
-        0.925,
-        0.9693
+        0.938,
+        0.9775
       ]
     },
     "random_stratum": {
@@ -67,20 +67,20 @@
       },
       "aspiration": {
         "n": 57,
-        "correct": 52,
-        "accuracy": 0.9123,
+        "correct": 56,
+        "accuracy": 0.9825,
         "wilson95": [
-          0.8106,
-          0.9619
+          0.9071,
+          0.9969
         ]
       },
       "palatalisation": {
         "n": 12,
-        "correct": 7,
-        "accuracy": 0.5833,
+        "correct": 11,
+        "accuracy": 0.9167,
         "wilson95": [
-          0.3195,
-          0.8067
+          0.6461,
+          0.9851
         ]
       },
       "n_insertion": {
@@ -150,11 +150,11 @@
       },
       "palatalisation": {
         "n": 12,
-        "correct": 7,
-        "accuracy": 0.5833,
+        "correct": 11,
+        "accuracy": 0.9167,
         "wilson95": [
-          0.3195,
-          0.8067
+          0.6461,
+          0.9851
         ]
       },
       "n_insertion": {
@@ -338,52 +338,6 @@
         ]
       },
       {
-        "spelling": "묻히다",
-        "gold": "무치다",
-        "pred": "무티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424564",
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424556"
-        ]
-      },
-      {
-        "spelling": "닫히다",
-        "gold": "다치다",
-        "pred": "다티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=413695"
-        ]
-      },
-      {
-        "spelling": "굳히다",
-        "gold": "구치다",
-        "pred": "구티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=402098"
-        ]
-      },
-      {
         "spelling": "등산로",
         "gold": "등산노",
         "pred": "등살로",
@@ -410,32 +364,17 @@
         "source": [
           "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=443386"
         ]
-      },
-      {
-        "spelling": "갇히다",
-        "gold": "가치다",
-        "pred": "가티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=387479"
-        ]
       }
     ]
   },
   "rules_only": {
     "overall": {
       "n": 373,
-      "correct": 336,
-      "accuracy": 0.9008,
+      "correct": 340,
+      "accuracy": 0.9115,
       "wilson95": [
-        0.8663,
-        0.9272
+        0.8784,
+        0.9363
       ]
     },
     "random_stratum": {
@@ -486,20 +425,20 @@
       },
       "aspiration": {
         "n": 57,
-        "correct": 52,
-        "accuracy": 0.9123,
+        "correct": 56,
+        "accuracy": 0.9825,
         "wilson95": [
-          0.8106,
-          0.9619
+          0.9071,
+          0.9969
         ]
       },
       "palatalisation": {
         "n": 12,
-        "correct": 7,
-        "accuracy": 0.5833,
+        "correct": 11,
+        "accuracy": 0.9167,
         "wilson95": [
-          0.3195,
-          0.8067
+          0.6461,
+          0.9851
         ]
       },
       "n_insertion": {
@@ -569,11 +508,11 @@
       },
       "palatalisation": {
         "n": 12,
-        "correct": 7,
-        "accuracy": 0.5833,
+        "correct": 11,
+        "accuracy": 0.9167,
         "wilson95": [
-          0.3195,
-          0.8067
+          0.6461,
+          0.9851
         ]
       },
       "n_insertion": {
@@ -899,37 +838,6 @@
         ]
       },
       {
-        "spelling": "묻히다",
-        "gold": "무치다",
-        "pred": "무티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424564",
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=424556"
-        ]
-      },
-      {
-        "spelling": "닫히다",
-        "gold": "다치다",
-        "pred": "다티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=413695"
-        ]
-      },
-      {
         "spelling": "옛날이야기",
         "gold": "옌날리야기",
         "pred": "옌나리야기",
@@ -943,21 +851,6 @@
         ],
         "source": [
           "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=240174"
-        ]
-      },
-      {
-        "spelling": "굳히다",
-        "gold": "구치다",
-        "pred": "구티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=402098"
         ]
       },
       {
@@ -1123,21 +1016,6 @@
         ],
         "source": [
           "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=479139"
-        ]
-      },
-      {
-        "spelling": "갇히다",
-        "gold": "가치다",
-        "pred": "가티다",
-        "tags": [
-          "aspiration",
-          "palatalisation"
-        ],
-        "strata": [
-          "palatalisation"
-        ],
-        "source": [
-          "https://kdict.korean.go.kr/standard/search/searchView.do?wordNo=387479"
         ]
       }
     ]

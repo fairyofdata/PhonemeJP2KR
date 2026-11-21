@@ -207,6 +207,19 @@ The last item is arguably a notation artifact: 제30항 allows [ㄷ] for
 but the dictionary prints only two of the four combinations, so by the
 protocol it is a failure.
 
+**Fixed after the measurement: ㄷ + 히.** The numbers above are the
+engine as it was measured (scorer commit `d6ee07d`). The ㄷ + 히 bug was
+then fixed in `src/g2p.py`: the ㅎ step now gives [ㅊ] when a coda ㄷ
+meets 히, and only before ㅣ, as the standard words it, so 맏형 stays
+[마텽]. With the fix, the results file the script writes now reads
+359/373 = 96.2% [93.8, 97.8] overall and palatalisation 11/12. The
+random stratum stays 144/150, since none of the four words were in it.
+These four items are now development data for that rule, so the 96.0%
+random-stratum figure remains the generalization claim. Not covered:
+ㄷ + 혀 in inflected forms (닫혀 [다처] still comes out [다텨]). The
+standard states the rule only for 히, and a context-free ㅕ rule would
+break 맏형.
+
 **Interpretation.**
 1. On a random draw from the learner vocabulary the engine matches the
    dictionary **96.0%** of the time (lower bound 91.5%). That is the
@@ -215,8 +228,8 @@ protocol it is a failure.
 2. The per-rule strata found a **rule bug** that the regression set
    never exercised: ㄷ + 히 → [ㅊ] (묻히다, 닫히다). It is 4 of the 12
    palatalisation items, and a context-free fix, not a scope question.
-   It is listed as a follow-up and not fixed here so that this
-   measurement stays a measurement of the engine as it was.
+   It was fixed only after this measurement was committed (see above),
+   so the table stays a measurement of the engine as it was.
 3. The morphology layer is worth 5 points overall. It accounts for most
    of the tensification (73% → 97%) and cluster (65% → 98%) gains: verb
    stems such as 앉다 [안따] and 넓다 [널따].
@@ -533,9 +546,10 @@ voice — see Future Work.
    region to compare against; a learner's pooled tendency outside that
    region (across their own takes) could then be named. Re-run
    Experiment 8's comparison against the region before showing it.
-6. **Act on the Exp 3b failures, then draw a fresh benchmark.** Fix
-   ㄷ + 히 → [ㅊ], and decide whether 제20항 다만 (등산로 [등산노]) and
-   제27항 (-ㄹ + lenis) belong in the morphology layer. Once fixes are
+6. **Act on the remaining Exp 3b failures, then draw a fresh benchmark.**
+   ㄷ + 히 → [ㅊ] is done. Still to decide: whether 제20항 다만 (등산로
+   [등산노]) and 제27항 (-ㄹ + lenis) belong in the morphology layer, and
+   whether ㄷ + 혀 (닫혀 [다처]) can be handled there. Once fixes are
    made against these 373 items, they become a development set too.
    Measure the next generalization claim on a new draw (a new seed, or
    items not yet drawn from the same permutation).
