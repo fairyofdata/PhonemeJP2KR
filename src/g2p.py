@@ -10,6 +10,7 @@ Pipeline order:
        ㄴ-insertion §29, stem tensification §24-25, coda overrides
        §10-11 단서, liaison blocking §15, ㄴ+ㄹ→[ㄴㄴ] §20 다만
     1. ㅎ-cluster rules      (aspiration, ㅎ-deletion)        표준발음법 12항
+       incl. ㄷ + 히 → [치]  (닫히다 → 다치다)                  표준발음법 17항 붙임
     2. Palatalization        (굳이 → 구지, 같이 → 가치)        표준발음법 17항
     3. Liaison               (한국어 → 한구거)                 표준발음법 13-14항
     4. Coda neutralization   (7종성: 꽃 → 꼳)                  표준발음법 8-11항
@@ -165,6 +166,10 @@ def _apply_h_rules(syls):
         # obstruent coda + ㅎ onset → fused aspirate (입학 → 이팍)
         elif onset == "ㅎ" and coda in CODA_H_FUSION:
             cur[2], nxt[0] = CODA_H_FUSION[coda]
+            # §17 붙임: ㄷ + suffix 히 → [치], not [티] (닫히다 → 다치다).
+            # Only before ㅣ, as the standard says: 맏형 stays [마텽].
+            if coda == "ㄷ" and nxt[1] == "ㅣ":
+                nxt[0] = "ㅊ"
     return syls
 
 
