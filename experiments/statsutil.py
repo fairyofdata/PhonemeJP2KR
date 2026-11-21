@@ -75,3 +75,21 @@ def bootstrap_ci(x, y, statistic, n_boot=2000, alpha=0.05, seed=42):
     lo = stats[int(len(stats) * (alpha / 2))]
     hi = stats[int(len(stats) * (1 - alpha / 2)) - 1]
     return lo, hi
+
+
+def wilson_interval(k, n, z=1.959963984540054):
+    """Wilson score interval for a binomial proportion k/n (95% by default).
+
+    Unlike the normal approximation it stays inside [0, 1] and is not
+    degenerate at k = 0 or k = n, which matters for small per-rule cells.
+    """
+    if n <= 0:
+        raise ValueError("need n >= 1")
+    if not 0 <= k <= n:
+        raise ValueError("need 0 <= k <= n")
+    p = k / n
+    z2 = z * z
+    denom = 1 + z2 / n
+    centre = (p + z2 / (2 * n)) / denom
+    half = z / denom * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n))
+    return max(0.0, centre - half), min(1.0, centre + half)
