@@ -25,9 +25,10 @@ import sys
 import time
 import zipfile
 
-DEFAULT_ROOT = (
-    r"C:\Users\Baek\Phomene"
-    "\\131.인공지능 학습을 위한 외국인 한국어 발화 음성 데이터 (일본어 모어 화자)"
+# 데이터 폴더는 환경 변수 AIHUB131_ROOT로 바꿀 수 있다. 기본값은 홈 폴더 아래 Phomene.
+DEFAULT_ROOT = os.environ.get("AIHUB131_ROOT") or os.path.join(
+    os.path.expanduser("~"), "Phomene",
+    "131.인공지능 학습을 위한 외국인 한국어 발화 음성 데이터 (일본어 모어 화자)",
 )
 
 

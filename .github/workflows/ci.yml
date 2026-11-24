@@ -1,3 +1,8 @@
+# Steps come from the shared reusable workflows in fairyofdata/Concordia.
+# The linguistic core needs only kiwipiepy (morphology layer) and numpy
+# (vowel formants), so the test job stays fast: no torch/transformers install needed.
+# Gates: G2P held-out regression (core & morph must stay 100%) and Exp 4 severity
+# monotonicity on fixed ASR outputs (experiments/data/exp4_asr_fixture.json).
 name: CI
 
 on:
@@ -5,24 +10,20 @@ on:
     branches: [main, "refactor/**", "feature/**"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
-      # The linguistic core needs only kiwipiepy (morphology layer) and numpy
-      # (vowel formants), so the test job stays fast: no torch/transformers
-      # install needed.
-      - name: Install test dependencies
-        run: pip install pytest numpy kiwipiepy==0.23.2
-      - name: Unit tests (G2P rules, morphology, alignment, error taxonomy)
-        run: python -m pytest tests/ -q
-      - name: G2P held-out regression gate (core & morph must stay 100%)
-        run: python experiments/exp3_g2p_heldout.py --check
-      # Exp 4, scoring half only: re-scores ASR outputs saved once locally
-      # (experiments/data/exp4_asr_fixture.json) — no TTS, ASR or torch here
-      - name: Severity monotonicity gate on fixed ASR outputs (Exp 4)
-        run: python experiments/exp4_severity_monotonicity.py --check
+    uses: fairyofdata/Concordia/.github/workflows/python-tests.yml@v1
+    with:
+      python-versions: '["3.11"]'
+      cache: ""
+      install: pip install pytest numpy kiwipiepy==0.23.2
+      test: |
+        python -m pytest tests/ -q
+        python experiments/exp3_g2p_heldout.py --check
+        python experiments/exp4_severity_monotonicity.py --check
+
+  hygiene:
+    uses: fairyofdata/Concordia/.github/workflows/hygiene.yml@v1
