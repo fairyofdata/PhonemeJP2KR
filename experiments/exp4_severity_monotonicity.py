@@ -43,7 +43,7 @@ from src.scoring import score_pronunciation  # noqa: E402
 OUT = os.path.join(os.path.dirname(__file__), "results", "exp4_severity_monotonicity.json")
 FIXTURE = os.path.join(os.path.dirname(__file__), "data", "exp4_asr_fixture.json")
 
-# --check tolerance around the fixture's own baseline (see DECISIONS 16).
+# --check tolerance around the fixture's own baseline (see ADR 0016).
 # The fixture stores the numbers its hypotheses gave when it was made; a
 # scorer change may move them by at most this much before CI fails.
 RHO_SLACK = 0.05        # fail if rho weakens by more than 0.05

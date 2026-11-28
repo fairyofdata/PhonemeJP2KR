@@ -34,7 +34,7 @@ and pooled over 26 sentences two native voices still differ by up to
 0.20 in F1 for one vowel — as much as a Japanese voice reading katakana
 shifts ㅓ. A single reference voice cannot say which way a learner should
 move, so the chart is a research view (admin only) and gives no advice
-(docs/DECISIONS.md, decision 18).
+(docs/adr/0018-mouth-shapes-for-what-the-model-heard-no-vowel.md).
 
 Measurement only: numpy, deterministic, and nothing here touches the score.
 """

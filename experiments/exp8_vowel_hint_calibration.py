@@ -29,7 +29,7 @@ Result (2026-11-15, see docs/EVALUATION.md): no candidate threshold meets
 the target — natives already differ by a median 0.16 per token — and the
 pooled native differences (up to 0.20 in F1) are as large as the
 katakana reading's ㅓ shift. The app therefore gives no vowel directions
-(docs/DECISIONS.md, decision 18).
+(docs/adr/0018-mouth-shapes-for-what-the-model-heard-no-vowel.md).
 
 Usage (local: TTS + Wav2Vec2):
   python experiments/exp8_vowel_hint_calibration.py

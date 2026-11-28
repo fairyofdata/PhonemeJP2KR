@@ -11,7 +11,7 @@ Usage:  python experiments/exp1_reproducibility.py [n_runs] [--out PATH]
 Output: experiments/results/exp1_reproducibility.json + console summary
         (--out writes elsewhere; the scheduled LLM check in
         .github/workflows/llm-eval.yml uses it so the recorded result is
-        never overwritten — DECISIONS 17)
+        never overwritten — ADR 0017)
 """
 
 import json

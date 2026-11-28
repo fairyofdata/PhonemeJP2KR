@@ -3,7 +3,7 @@
 Only v2 (G2P + jamo alignment) is here. v1 — the LLM transcribing to IPA —
 stays out of CI: its run-to-run variation is the quantity the experiment
 measures, so as a pass/fail test it would be flaky by design and would
-need an API key (DECISIONS 16).
+need an API key (ADR 0016).
 """
 
 import json

@@ -233,7 +233,7 @@ def rescore(rows) -> int:
 
     The run log stores the scores as computed at ASR time; recomputing
     them from (script, transcript, ASR text) makes the analysis follow
-    later scorer changes — e.g. per-boundary phrase readings (DECISIONS 14)
+    later scorer changes — e.g. per-boundary phrase readings (ADR 0014)
     — without re-running the ASR. Returns how many clips changed.
     """
     from src.scoring import score_pronunciation

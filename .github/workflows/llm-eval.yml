@@ -2,7 +2,7 @@ name: LLM eval (scheduled)
 
 # Experiment 1, LLM half. Not a gate: the run-to-run variation of an LLM
 # scorer is what is measured, so a pass/fail test of it would be flaky by
-# design (DECISIONS 16-17). Runs weekly and on demand, records the result
+# design (ADR 0016-0017). Runs weekly and on demand, records the result
 # as an artifact, and never touches experiments/results/.
 on:
   schedule:

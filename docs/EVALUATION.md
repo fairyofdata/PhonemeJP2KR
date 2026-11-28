@@ -43,10 +43,10 @@ measure-deterministically/interpret-with-LLM architecture.
 and must have sd 0 and match the recorded 92
 ([`tests/test_exp1_determinism.py`](../tests/test_exp1_determinism.py)).
 The LLM half is not a pass/fail gate — its variation is what is being
-measured (DECISIONS 16). It runs as a scheduled job instead
+measured (ADR 0016). It runs as a scheduled job instead
 ([`.github/workflows/llm-eval.yml`](../.github/workflows/llm-eval.yml),
 weekly and on demand): 10 LLM scorings of the same input, saved as a CI
-artifact, never written over the recorded result (DECISIONS 17).
+artifact, never written over the recorded result (ADR 0017).
 
 ---
 
@@ -389,7 +389,7 @@ experiment's results file).
 **Reproducibility note.** The numbers above were computed from the scores
 cached in `run_results.jsonl` at run time. Since then the G2P gained
 표준발음법 §5 (ㅢ/져 realization) and the scorer reads word boundaries as
-one phrase where that fits the speech better (DECISIONS 14), which can
+one phrase where that fits the speech better (ADR 0014), which can
 only raise a score at such a boundary. `analyze` (and 6b, 7 and the plots)
 now re-score the cached texts with the current scorer and print how many
 clips changed, so a re-run on the data machine updates the table without

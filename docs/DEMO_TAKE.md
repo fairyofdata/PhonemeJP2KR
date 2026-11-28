@@ -50,4 +50,4 @@ Each `words[]` entry:
 `ref`/`hyp` are surface-form jamo; `""` marks a deletion (`hyp`) or an
 insertion (`ref`). Every error also has `ipa` (e.g. `[ʌ]→[o]`). `explanation_ja` is a fixed template per tag
 (`src/labels.py`), never LLM text. How the words are cut is described in
-[DECISIONS.md](DECISIONS.md), decision 11.
+[ADR 0011](adr/0011-three-channels-plus-one-notation-word-view-from.md).
