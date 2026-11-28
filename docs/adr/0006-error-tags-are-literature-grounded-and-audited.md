@@ -1,6 +1,6 @@
 # 0006. Error tags are literature-grounded, and audited for detectability
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Decision.** `src/scoring.py` tags Japanese-L1 interference patterns
 drawn from contrastive studies; [L1_TAXONOMY.md](../L1_TAXONOMY.md) maps them

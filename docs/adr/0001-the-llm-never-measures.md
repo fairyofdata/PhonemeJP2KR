@@ -1,6 +1,6 @@
 # 0001. The LLM never measures
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Context.** v1 asked the LLM to transcribe both the target and the
 learner's speech into IPA and scored the edit distance between the two

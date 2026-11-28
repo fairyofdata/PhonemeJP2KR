@@ -1,8 +1,8 @@
-<!-- Source: README_kr.md (Korean is the source; English and Japanese are translations) · synced 2026-11-21 -->
+<!-- Source: README_KR.md (Korean is the source; English and Japanese are translations) · synced 2026-11-21 -->
 
 # PhonemeJP2KR — phoneme-level Korean pronunciation coaching for Japanese native speakers 🧑‍🏫
 
-[English](README.md) · [한국어](README_kr.md) · [日本語](README_jp.md)
+[English](README.md) · [한국어](README_KR.md) · [日本語](README_JP.md)
 
 [![CI](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml/badge.svg)](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml)
 

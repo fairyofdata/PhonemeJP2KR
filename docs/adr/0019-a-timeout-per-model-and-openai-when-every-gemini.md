@@ -1,6 +1,6 @@
 # 0019. A timeout per model, and OpenAI when every Gemini model fails
 
-- Status: accepted
+- Status: accepted · recorded 2026-11-20 (git, the decision date itself is not recorded)
 
 **Context.** On 2026-11-19 the free-tier Gemini Flash models were
 overloaded: the first answered 503 at once, but the next accepted the

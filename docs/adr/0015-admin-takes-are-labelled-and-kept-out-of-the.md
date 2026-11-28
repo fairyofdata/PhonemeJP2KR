@@ -1,6 +1,6 @@
 # 0015. Admin takes are labelled and kept out of the learner's statistics
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-30 (git, the decision date itself is not recorded)
 
 **Context.** The admin text input (decision 12) saves its takes to the
 same history as a learner's recordings. The scripted demo takes — built

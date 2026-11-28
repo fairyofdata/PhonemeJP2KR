@@ -1,6 +1,6 @@
 # 0005. Present the score against a measured reference, not as an absolute
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Context.** Experiment 6 found the score ordinally valid but
 uncalibrated: jamo-faithful readings by Japanese-L1 speakers average

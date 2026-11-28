@@ -1,6 +1,6 @@
 # 0014. Two readings of the target, chosen per word boundary
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-24 (git, the decision date itself is not recorded)
 
 **Context.** The G2P applied no rule across a word boundary, which the
 standard does not support: read as one phrase, 밥 먹어 is [밤머거]

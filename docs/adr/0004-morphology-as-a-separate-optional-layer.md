@@ -1,6 +1,6 @@
 # 0004. Morphology as a separate, optional layer
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Decision.** Context-free rules live in `src/g2p.py`; rules that need
 morpheme boundaries live in `src/morphology.py` behind Kiwipiepy

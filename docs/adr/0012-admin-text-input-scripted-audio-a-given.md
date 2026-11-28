@@ -1,6 +1,6 @@
 # 0012. Admin text input: scripted audio, a given transcript, forced alignment
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-22 (git, the decision date itself is not recorded)
 
 **Context.** The README and the portfolio site need a demo take that
 shows the Japanese-L1 patterns cleanly. A single real recording carries

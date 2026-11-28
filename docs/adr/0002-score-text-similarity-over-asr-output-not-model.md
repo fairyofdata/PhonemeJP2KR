@@ -1,6 +1,6 @@
 # 0002. Score text similarity over ASR output, not model confidence
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Context.** The classic approach to pronunciation scoring is Goodness of
 Pronunciation (Witt & Young, 2000) — a likelihood ratio from the acoustic

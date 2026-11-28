@@ -1,6 +1,6 @@
 # 0013. IPA beside every reading, and a phone channel compared without the G2P
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-22 (git, the decision date itself is not recorded)
 
 **Context.** Learners reading Japanese-language output see Hangul on
 every line, and the one error class decision 3 accepted as invisible —

@@ -1,6 +1,6 @@
 # 0017. The LLM half of Experiment 1 as a scheduled evaluation
 
-- Status: accepted
+- Status: accepted · recorded 2026-10-01 (git, the decision date itself is not recorded)
 
 **Context.** Decision 16 keeps the LLM scorer out of the per-push gate.
 But an LLM-based component still needs to be watched: the provider can

@@ -1,8 +1,8 @@
-<!-- 原本: README_kr.md（韓国語版が原本、英語・日本語は翻訳） · 同期: 2026-11-21 -->
+<!-- 原本: README_KR.md（韓国語版が原本、英語・日本語は翻訳） · 同期: 2026-11-21 -->
 
 # PhonemeJP2KR — 日本語母語話者のための音素レベル韓国語発音コーチング 🧑‍🏫
 
-[English](README.md) · [한국어](README_kr.md) · [日本語](README_jp.md)
+[English](README.md) · [한국어](README_KR.md) · [日本語](README_JP.md)
 
 [![CI](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml/badge.svg)](https://github.com/fairyofdata/PhonemeJP2KR/actions/workflows/ci.yml)
 

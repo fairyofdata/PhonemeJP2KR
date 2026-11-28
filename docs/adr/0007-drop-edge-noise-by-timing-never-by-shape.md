@@ -1,6 +1,6 @@
 # 0007. Drop edge noise by timing, never by shape
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Context.** Recorder clicks and throat clears are decoded by the
 LM-free channel into syllables and scored as insertions.

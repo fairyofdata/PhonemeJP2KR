@@ -1,6 +1,6 @@
 # 0016. What of Experiments 1 and 4 runs in CI
 
-- Status: accepted
+- Status: accepted · recorded 2026-10-01 (git, the decision date itself is not recorded)
 
 **Context.** CI ran the unit tests and the Experiment 3 regression gate.
 Experiments 1 and 4 were run by hand, so "the evaluation runs in CI" was

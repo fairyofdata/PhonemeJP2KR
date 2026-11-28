@@ -1,6 +1,6 @@
 # 0009. System fonts, no webfont
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Context.** The header rendered as mangled glyphs in the user's browser
 while body text was fine.

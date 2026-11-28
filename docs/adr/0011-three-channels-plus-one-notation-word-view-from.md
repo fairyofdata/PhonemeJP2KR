@@ -1,6 +1,6 @@
 # 0011. Three channels plus one notation; word view from the scorer's alignment
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Context.** The result view showed four equal cards: target, Whisper,
 Wav2Vec2 and an LLM-written katakana line. A portfolio review found two

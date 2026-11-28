@@ -1,6 +1,6 @@
 # 0008. History stores the whole analysis, and the clip
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Decision.** Each record keeps the full analysis payload plus the
 recording (`data/clips/`, most recent 50, pruned on save, deleted with the

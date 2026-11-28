@@ -1,6 +1,6 @@
 # 0003. Both sides pass the same G2P
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Decision.** Target and hypothesis are converted to surface form before
 alignment, so 감사합니다 and 감사함니다 are the same string.

@@ -1,6 +1,6 @@
 # 0018. Mouth shapes for what the model heard; no vowel instructions
 
-- Status: accepted
+- Status: accepted · recorded 2026-11-15 (git, the decision date itself is not recorded)
 
 **Context.** Learners asked to be shown, not told: "you said it like
 this, the target is made like that". A midsagittal picture is the usual

@@ -1,6 +1,6 @@
 # 0010. ASCII-only launcher
 
-- Status: accepted
+- Status: accepted · recorded 2026-09-21 (git, the decision date itself is not recorded)
 
 **Decision.** `run_app.bat` prints English, ASCII-only messages; Korean
 guidance lives in the READMEs.
