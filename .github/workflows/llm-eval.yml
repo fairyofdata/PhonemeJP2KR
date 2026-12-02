@@ -24,7 +24,7 @@ jobs:
         run: echo "GEMINI_API_KEY secret is not set — skipping the LLM run."
       - name: Install dependencies
         if: env.GEMINI_API_KEY != ''
-        run: pip install kiwipiepy==0.23.2 google-genai python-dotenv
+        run: pip install kiwipiepy==0.23.2 google-genai httpx python-dotenv
       - name: Experiment 1 — 10 LLM scorings of the same input
         if: env.GEMINI_API_KEY != ''
         run: python experiments/exp1_reproducibility.py 10 --out llm-eval/exp1_llm.json

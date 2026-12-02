@@ -160,7 +160,8 @@ def _complete(prompt: str, json_mode: bool) -> tuple:
 
 def _openai_generate(key: str, prompt: str, json_mode: bool, post=httpx.post) -> tuple:
     """Chat Completions on the first model in OPENAI_MODELS that answers.
-    Plain HTTP (httpx ships with google-genai), so no extra dependency."""
+    Plain HTTP via httpx (declared in requirements.txt: google-genai 3.x
+    uses httpx2 and no longer brings httpx in)."""
     last = None
     for model in OPENAI_MODELS:
         body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
