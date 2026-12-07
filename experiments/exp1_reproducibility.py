@@ -7,6 +7,11 @@ is Levenshtein over those IPA strings — exactly the v1 logic (same
 temperature 0.2). The identical input is scored N times by each method;
 a valid measurement instrument must return the same value every time.
 
+Model: the first in GEMINI_MODELS that answers (the app's fallback,
+src/llm.py), then that one model for every run — the variation measured
+is one model's, and the summary names it. A pinned model id broke the
+weekly run when the newest preview was overloaded (503, 2026-12-07).
+
 Usage:  python experiments/exp1_reproducibility.py [n_runs] [--out PATH]
 Output: experiments/results/exp1_reproducibility.json + console summary
         (--out writes elsewhere; the scheduled LLM check in
@@ -24,8 +29,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from google.genai import types  # noqa: E402
 
-from src.config import GEMINI_MODEL_ID  # noqa: E402
-from src.llm import _get_client  # noqa: E402
+from src.llm import _generate, _get_client  # noqa: E402
 from src.scoring import score_pronunciation  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "results", "exp1_reproducibility.json")
@@ -71,16 +75,26 @@ def v1_score(target_ipa, actual_ipa):
     return round(max(0, 100 - (distance / max_len * 100))) if max_len else 100
 
 
-def run_v1_once(client):
-    response = client.models.generate_content(
-        model=GEMINI_MODEL_ID,
-        contents=_V1_PROMPT.format(target=TARGET, actual=ACTUAL),
-        config=types.GenerateContentConfig(
-            temperature=0.2,  # v1 used 0.2
-            response_mime_type="application/json",
-        ),
-    )
-    data = json.loads(response.text)
+_PROMPT = _V1_PROMPT.format(target=TARGET, actual=ACTUAL)
+_CONFIG = types.GenerateContentConfig(
+    temperature=0.2,  # v1 used 0.2
+    response_mime_type="application/json",
+)
+
+
+def run_v1_once(client, model=None):
+    """One v1 scoring. With no model, the first in GEMINI_MODELS that
+    answers. Returns (run, model id that answered)."""
+    if model is None:
+        response, model = _generate(client, _PROMPT, _CONFIG)
+    else:
+        response = client.models.generate_content(model=model, contents=_PROMPT,
+                                                  config=_CONFIG)
+    return _parse(response.text), model
+
+
+def _parse(text):
+    data = json.loads(text)
     return {
         "target_ipa": data.get("target_ipa", ""),
         "actual_ipa": data.get("actual_ipa", ""),
@@ -98,20 +112,25 @@ def main():
     n_runs = int(args[0]) if args else 10
     client = _get_client()
 
-    v1_runs = []
+    v1_runs, model, last_error = [], None, None
     for i in range(n_runs):
         for attempt in range(3):
             try:
-                v1_runs.append(run_v1_once(client))
+                run, model = run_v1_once(client, model)
+                v1_runs.append(run)
                 break
             except Exception as e:
-                print(f"  run {i}: retry after error: {e}")
+                last_error = e
+                print(f"  run {i + 1}: retry after error: {e}")
                 time.sleep(10)
         else:
             print(f"v1 run {i + 1}/{n_runs}: no result after 3 attempts")
             continue
-        print(f"v1 run {i + 1}/{n_runs}: score={v1_runs[-1]['score']}"
-              f" ipa=/{v1_runs[-1]['target_ipa']}/ vs /{v1_runs[-1]['actual_ipa']}/")
+        print(f"v1 run {i + 1}/{n_runs} ({model}): score={run['score']}"
+              f" ipa=/{run['target_ipa']}/ vs /{run['actual_ipa']}/")
+
+    if not v1_runs:
+        sys.exit(f"v1: no LLM result in {n_runs} runs; last error: {last_error}")
 
     v2_scores = [score_pronunciation(TARGET, ACTUAL).score for _ in range(n_runs)]
 
@@ -120,6 +139,7 @@ def main():
         "input": {"target": TARGET, "actual": ACTUAL},
         "n_runs": n_runs,
         "v1_llm_ipa": {
+            "model": model,
             "scores": v1_scores,
             "mean": round(statistics.mean(v1_scores), 2),
             "stdev": round(statistics.stdev(v1_scores), 2) if len(v1_scores) > 1 else 0.0,
@@ -145,7 +165,7 @@ def main():
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
     print("\n=== Summary ===")
-    print(f"v1 (LLM IPA):     mean={summary['v1_llm_ipa']['mean']}"
+    print(f"v1 (LLM IPA, {model}): mean={summary['v1_llm_ipa']['mean']}"
           f" sd={summary['v1_llm_ipa']['stdev']}"
           f" range={summary['v1_llm_ipa']['min']}–{summary['v1_llm_ipa']['max']}"
           f" | {len(summary['v1_llm_ipa']['unique_target_ipa'])} distinct target IPAs")
