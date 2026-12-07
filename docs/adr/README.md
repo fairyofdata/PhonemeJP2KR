@@ -28,5 +28,6 @@ becomes `superseded by NNNN`.
 | [0018](0018-mouth-shapes-for-what-the-model-heard-no-vowel.md) | Mouth shapes for what the model heard; no vowel instructions | accepted | recorded 2026-11-15 |
 | [0019](0019-a-timeout-per-model-and-openai-when-every-gemini.md) | A timeout per model, and OpenAI when every Gemini model fails | accepted | recorded 2026-11-20 |
 | [0020](0020-readme-names-and-record-dates.md) | README file names README_KR.md and README_JP.md; record dates for undated decisions | accepted | 2026-11-28 |
+| [0021](0021-experiment-1-takes-the-first-model-that-answers.md) | Experiment 1 takes the first model that answers, then keeps it | accepted | 2026-12-07 |
 
 Old numbers: moved from `docs/DECISIONS.md` on 2026-11-28. Decision 1-19 there is 0001-0019 here (same number), so older references such as "DECISIONS 16" mean 0016.

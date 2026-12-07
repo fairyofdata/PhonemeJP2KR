@@ -24,7 +24,6 @@ GEMINI_MODELS = tuple(m.strip() for m in os.environ.get("GEMINI_MODELS", "").spl
     "gemini-3.1-flash-lite",
     "gemini-2.5-flash",
 )
-GEMINI_MODEL_ID = GEMINI_MODELS[0]  # single-model callers (experiments/exp1)
 
 AUDIO_SAMPLE_RATE = 16000
 

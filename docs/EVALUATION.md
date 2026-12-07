@@ -46,7 +46,10 @@ The LLM half is not a pass/fail gate — its variation is what is being
 measured (ADR 0016). It runs as a scheduled job instead
 ([`.github/workflows/llm-eval.yml`](../.github/workflows/llm-eval.yml),
 weekly and on demand): 10 LLM scorings of the same input, saved as a CI
-artifact, never written over the recorded result (ADR 0017).
+artifact, never written over the recorded result (ADR 0017). The model
+is the first in the app's list that answers, kept for all 10 scorings
+and named in the artifact (ADR 0021); the recorded result above
+predates that and does not name its model.
 
 ---
 
